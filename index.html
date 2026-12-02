@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadro Branco Matemático</title>
+    <!-- FontAwesome para os ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Ficheiro CSS Externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRA DE FERRAMENTAS PROFISSIONAL -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button id="btn-toggle-sidebar" title="Ocultar/Mostrar Menu"><i class="fas fa-bars"></i></button>
+            <button id="btn-clear" title="Apagar todo o Quadro" class="btn-clear"><i class="fas fa-trash"></i></button>
+        </div>
+
+        <div class="toolbar-group">
+            <button id="btn-hand" title="Selecionar e Mover Objetos"><i class="fas fa-hand-paper"></i></button>
+            <button id="btn-pencil" class="active" title="Lápis Livre"><i class="fas fa-pen"></i></button>
+            <button id="btn-highlighter" title="Marcador de Texto (Transparente)"><i class="fas fa-highlighter"></i></button>
+            <button id="btn-eraser" title="Borracha"><i class="fas fa-eraser"></i></button>
+        </div>
+
+        <div class="toolbar-group">
+            <div class="toolbar-dropdown" id="shapes-dropdown">
+                <button id="btn-shapes-dropdown" class="toolbar-dropdown-btn" title="Formas, Texto e Imagem">
+                    <i class="fas fa-shapes"></i>
+                    <span class="toolbar-dropdown-label">Inserir</span>
+                    <i class="fas fa-chevron-down" style="font-size: 11px; opacity: 0.7;"></i>
+                </button>
+                <div class="toolbar-dropdown-menu" id="shapes-dropdown-menu" style="display: none;">
+                    <button id="btn-line" title="Linha Reta"><i class="fas fa-slash"></i><span>Linha Reta</span></button>
+                    <button id="btn-rect" title="Retângulo"><i class="far fa-square"></i><span>Retângulo</span></button>
+                    <button id="btn-circle" title="Círculo"><i class="far fa-circle"></i><span>Círculo</span></button>
+                    <button id="btn-triangle" title="Triângulo"><i class="fas fa-caret-up"></i><span>Triângulo</span></button>
+                    <div class="toolbar-dropdown-divider"></div>
+                    <button id="btn-text" title="Adicionar Texto"><i class="fas fa-font"></i><span>Texto</span></button>
+                    <button id="btn-image" title="Inserir Imagem / Exercício"><i class="fas fa-image"></i><span>Imagem / Exercício</span></button>
+                </div>
+            </div>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+        </div>
+
+        <div class="toolbar-group">
+            <input type="color" id="color-picker" value="#000000" title="Cor do Traço">
+            <input type="range" id="line-width" min="1" max="20" value="3" title="Espessura da Linha">
+            
+            <select id="line-style" class="bg-selector" title="Estilo do Traço">
+                <option value="solid">Linha: Contínua</option>
+                <option value="dashed">Linha: Tracejada</option>
+                <option value="dotted">Linha: Pontilhada</option>
+            </select>
+
+            <select id="bg-selector" class="bg-selector" title="Trocar Fundo do Quadro">
+                <option value="bg-white">Fundo: Branco</option>
+                <option value="bg-grid">Fundo: Quadriculado</option>
+                <option value="bg-lined">Fundo: Pautado</option>
+                <option value="bg-cartesian">Fundo: Cartesiano</option>
+            </select>
+
+            <div class="page-size-dropdown" id="page-size-dropdown">
+                <button type="button" id="btn-page-size" class="bg-selector page-size-btn" title="Escolher Formato da Folha">
+                    <i class="far fa-file"></i>
+                    <span id="page-size-label">Quadro Livre</span>
+                    <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 4px;"></i>
+                </button>
+                <div id="page-size-menu" class="page-size-menu" style="display: none;"></div>
+            </div>
+
+            <div class="zoom-control-pill" title="Aproximar ou Afastar o Quadro">
+                <button type="button" id="btn-zoom-out" class="zoom-pill-btn" title="Afastar (-10%)">
+                    <i class="fas fa-magnifying-glass-minus"></i>
+                </button>
+                <button type="button" id="btn-zoom-reset" class="zoom-pill-value" title="Clique para voltar a 100%">
+                    100%
+                </button>
+                <button type="button" id="btn-zoom-in" class="zoom-pill-btn" title="Aproximar (+10%)">
+                    <i class="fas fa-magnifying-glass-plus"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="toolbar-group">
+            <div class="toolbar-dropdown" id="instruments-dropdown">
+                <button id="btn-instruments-dropdown" class="toolbar-dropdown-btn" title="Instrumentos Geométricos">
+                    <i class="fas fa-drafting-compass"></i>
+                    <span class="toolbar-dropdown-label">Instrumentos</span>
+                    <i class="fas fa-chevron-down" style="font-size: 11px; opacity: 0.7;"></i>
+                </button>
+                <div class="toolbar-dropdown-menu" id="instruments-dropdown-menu" style="display: none;">
+                    <button id="btn-add-ruler" title="Adicionar Régua"><i class="fas fa-ruler-horizontal"></i><span>Régua</span></button>
+                    <button id="btn-add-protractor" title="Adicionar Transferidor"><i class="fas fa-circle-half-stroke"></i><span>Transferidor</span></button>
+                    <button id="btn-add-setsquare" title="Adicionar Esquadro"><i class="fas fa-caret-up"></i><span>Esquadro</span></button>
+                    <button id="btn-add-compass" title="Adicionar Compasso"><i class="fas fa-compass"></i><span>Compasso</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar-group" style="margin-left: auto; border-right: none; padding-right: 0;">
+            <button id="btn-download" class="btn-primary" title="Descarregar Imagem do Quadro">
+                <i class="fas fa-download"></i> Guardar
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYOUT PRINCIPAL -->
+    <main id="main-layout">
+        
+        <!-- BARRA LATERAL -->
+        <aside id="sidebar">
+            
+            <!-- SELETOR GLOBAL DE ANO LETIVO -->
+            <div class="sidebar-category" style="padding-bottom: 20px;">
+                <label for="year-selector" style="font-size: 13px; color: #6B7280; font-weight: 600; display: block; margin-bottom: 8px;">Filtrar ferramentas por ano:</label>
+                <select id="year-selector" class="bg-selector" style="width: 100%; font-size: 14px; padding: 10px; border-radius: 8px; font-weight: 500; border: 2px solid var(--primary); cursor: pointer;">
+                    <option value="6ano">6º Ano</option>
+                    <option value="7ano">7º Ano</option>
+                    <option value="8ano">8º Ano</option>
+                    <option value="9ano">9º Ano</option>
+                    <option value="1em">1º Ano (Ensino Médio)</option>
+                    <option value="2em">2º Ano (Ensino Médio)</option>
+                    <option value="3em">3º Ano (Ensino Médio)</option>
+                </select>
+            </div>
+
+            <!-- CATEGORIA 1: PASSO A PASSO (Global) -->
+            <div class="sidebar-category">
+                <h2 class="sidebar-title" id="step-by-step-title">Crie um passo a passo</h2>
+                
+                <div id="sidebar-recording" style="display: none;">
+                    <div class="recording-indicator">
+                        <div class="red-dot"></div> Gravando Aula
+                    </div>
+                    <div class="scene-counter" id="scene-counter">0 cenas capturadas</div>
+                    
+                    <button id="btn-capture-scene" class="btn-primary btn-full"><i class="fas fa-camera"></i> Capturar Cena</button>
+                    <button id="btn-save-lesson" class="btn-success btn-full"><i class="fas fa-check"></i> Salvar Aula</button>
+                    <button id="btn-cancel-lesson" class="btn-danger btn-full"><i class="fas fa-times"></i> Cancelar</button>
+                </div>
+
+                <div id="step-by-step-container" class="horizontal-scroll-container">
+                    <div id="btn-new-lesson" class="card-button" title="Criar Nova Aula">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div id="lessons-list" style="display: contents;"></div>
+                </div>
+            </div>
+
+            <!-- CATEGORIA 2: GERADOR DE CÁLCULOS (Agora é Global para todos os anos) -->
+            <div class="sidebar-category">
+                <h2 class="sidebar-title" id="math-gen-title">Gerador de Cálculos</h2>
+                <div id="calc-buttons-container" class="horizontal-scroll-container">
+                    <div id="btn-create-sum" class="lesson-card calc-card" title="Criar cálculo de soma">
+                        <div class="lesson-icon"><i class="fas fa-plus"></i></div>
+                        <div class="lesson-name">Soma</div>
+                    </div>
+                    <div id="btn-create-sub" class="lesson-card calc-card" title="Criar cálculo de subtração">
+                        <div class="lesson-icon"><i class="fas fa-minus"></i></div>
+                        <div class="lesson-name">Subtração</div>
+                    </div>
+                    <div id="btn-create-div" class="lesson-card calc-card" title="Criar cálculo de divisão">
+                        <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                        <div class="lesson-name">Divisão</div>
+                    </div>
+                    <div id="btn-create-mul" class="lesson-card calc-card" title="Criar cálculo de multiplicação">
+                        <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                        <div class="lesson-name">Multiplicação</div>
+                    </div>
+                    <div id="btn-create-pow" class="lesson-card calc-card" title="Criar cálculo de potenciação">
+                        <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                        <div class="lesson-name">Potenciação</div>
+                    </div>
+                    <div id="btn-create-root" class="lesson-card calc-card" title="Criar cálculo de raiz">
+                        <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+                        <div class="lesson-name">Radiciação</div>
+                    </div>
+                </div>
+            </div>
+
+<!-- ========================================== -->
+            <!-- CONTEÚDO DO 6º ANO                         -->
+            <!-- ========================================== -->
+            <div id="content-6ano" class="year-content" style="display: block;">
+                
+                <!-- UNIDADE 1: SISTEMA DE NUMERAÇÃO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Sistema de Numeração</h2>
+                    <div id="u1-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u1-romano" class="lesson-card calc-card" title="Sistema Romano e Regras">
+                            <div class="lesson-icon"><i class="fas fa-university"></i></div>
+                            <div class="lesson-name">Sis. Romano</div>
+                        </div>
+                        <div id="btn-6ano-u1-decimal" class="lesson-card calc-card" title="Sistema Decimal e Valor Posicional">
+                            <div class="lesson-icon"><i class="fas fa-sort-numeric-up-alt"></i></div>
+                            <div class="lesson-name">Sis. Decimal</div>
+                        </div>
+                        <div id="btn-6ano-u1-graficos" class="lesson-card calc-card" title="Leitura de Tabelas e Gráficos de Coluna">
+                            <div class="lesson-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="lesson-name">Gráf. Coluna</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: CÁLCULOS COM NÚMEROS NATURAIS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Cálculos (Naturais)</h2>
+                    <div id="u2-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u2-aprox" class="lesson-card calc-card" title="Aproximação e Estimativa">
+                            <div class="lesson-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="lesson-name">Arredondamento</div>
+                        </div>
+                        <div id="btn-6ano-u2-expr" class="lesson-card calc-card" title="Expressões Numéricas (Parênteses, Colchetes, Chaves)">
+                            <div class="lesson-icon"><i class="fas fa-laptop-code"></i></div>
+                            <div class="lesson-name">Expr. Numéricas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: FIGURAS GEOMÉTRICAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Figuras Geométricas</h2>
+                    <div id="u3-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u3-ponto" class="lesson-card calc-card" title="Ponto, Reta e Plano">
+                            <div class="lesson-icon"><i class="fas fa-pen-nib"></i></div>
+                            <div class="lesson-name">Ponto/Reta/Plano</div>
+                        </div>
+                        <div id="btn-6ano-u3-solidos" class="lesson-card calc-card" title="Sólidos Geométricos (Prismas e Pirâmides)">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Sólidos (3D)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: DIVISIBILIDADE E NÚMEROS PRIMOS (IDs ATIVOS PRESERVADOS) -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title" id="number-theory-title">4. Divisibilidade e Primos</h2>
+                    <div id="u4-6ano-container" class="horizontal-scroll-container">
+                        <!-- ATENÇÃO: IDs ORIGINAIS MANTIDOS PARA O JAVASCRIPT FUNCIONAR -->
+                        <div id="btn-theory-divisibility" class="lesson-card calc-card" title="Critérios de Divisibilidade (2, 3, 4, 5, 6, 9, 10)">
+                            <div class="lesson-icon"><i class="fas fa-list-check"></i></div>
+                            <div class="lesson-name">Divisibilidade</div>
+                        </div>
+                        <div id="btn-theory-divisors" class="lesson-card calc-card" title="Divisores de um Número Natural">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Divisores</div>
+                        </div>
+                        <div id="btn-theory-multiples" class="lesson-card calc-card" title="Múltiplos de um Número Natural">
+                            <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="lesson-name">Múltiplos</div>
+                        </div>
+                        <div id="btn-theory-primes" class="lesson-card calc-card" title="Números Primos, Compostos e Fatoração">
+                            <div class="lesson-icon"><i class="fas fa-hashtag"></i></div>
+                            <div class="lesson-name">Primos / Comp.</div>
+                        </div>
+                        <div id="btn-theory-mdc" class="lesson-card calc-card" title="Máximo Divisor Comum">
+                            <div class="lesson-icon"><i class="fas fa-arrow-down-short-wide"></i></div>
+                            <div class="lesson-name">MDC</div>
+                        </div>
+                        <div id="btn-theory-mmc" class="lesson-card calc-card" title="Mínimo Múltiplo Comum">
+                            <div class="lesson-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+                            <div class="lesson-name">MMC</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: A IDEIA DE FRAÇÃO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. A Ideia de Fração</h2>
+                    <div id="u5-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u5-conceito" class="lesson-card calc-card" title="Fração como Parte de um Todo e Divisão">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Conceito Fração</div>
+                        </div>
+                        <div id="btn-6ano-u5-equiv" class="lesson-card calc-card" title="Frações Equivalentes e Simplificação">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Fraç. Equivalentes</div>
+                        </div>
+                        <div id="btn-6ano-u5-ad-sub" class="lesson-card calc-card" title="Adição e Subtração de Frações">
+                            <div class="lesson-icon"><i class="fas fa-plus-minus"></i></div>
+                            <div class="lesson-name">Soma/Sub. Frações</div>
+                        </div>
+                        <div id="btn-6ano-u5-misto" class="lesson-card calc-card" title="A Forma Mista (Número Misto)">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Número Misto</div>
+                        </div>
+                        <div id="btn-6ano-u5-mult" class="lesson-card calc-card" title="Multiplicação com Frações">
+                            <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                            <div class="lesson-name">Mult. Frações</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: FORMA DECIMAL DOS RACIONAIS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Números Decimais</h2>
+                    <div id="u6-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u6-rep" class="lesson-card calc-card" title="Representação Decimal e Reta Numérica">
+                            <div class="lesson-icon"><i class="fas fa-ruler"></i></div>
+                            <div class="lesson-name">Reta Decimal</div>
+                        </div>
+                        <div id="btn-6ano-u6-porc" class="lesson-card calc-card" title="Decimais e o Cálculo de Porcentagem">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">Porcentagem</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: ÂNGULOS E POLÍGONOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Ângulos e Polígonos</h2>
+                    <div id="u7-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u7-angulos" class="lesson-card calc-card" title="Giro, Abertura e Uso do Transferidor">
+                            <div class="lesson-icon"><i class="fas fa-angle-right"></i></div>
+                            <div class="lesson-name">Medida de Ângulos</div>
+                        </div>
+                        <div id="btn-6ano-u7-retas" class="lesson-card calc-card" title="Construção de Retas Paralelas e Perpendiculares">
+                            <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+                            <div class="lesson-name">Paralelas/Perpend.</div>
+                        </div>
+                        <div id="btn-6ano-u7-poligonos" class="lesson-card calc-card" title="Polígonos Convexos, Regulares e Triângulos">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Polígonos/Triâng.</div>
+                        </div>
+                        <div id="btn-6ano-u7-plano" class="lesson-card calc-card" title="Plano Cartesiano e Ampliação de Figuras">
+                            <div class="lesson-icon"><i class="fas fa-border-all"></i></div>
+                            <div class="lesson-name">Plano Cartesiano</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: COMPRIMENTO E ÁREA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Comprimento e Área</h2>
+                    <div id="u8-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u8-comp" class="lesson-card calc-card" title="Unidades de Medida de Comprimento e Perímetro">
+                            <div class="lesson-icon"><i class="fas fa-ruler-horizontal"></i></div>
+                            <div class="lesson-name">Perímetro</div>
+                        </div>
+                        <div id="btn-6ano-u8-area" class="lesson-card calc-card" title="Área do Retângulo, Quadrado e Triângulo">
+                            <div class="lesson-icon"><i class="fas fa-vector-square"></i></div>
+                            <div class="lesson-name">Área (Superfície)</div>
+                        </div>
+                        <div id="btn-6ano-u8-graf" class="lesson-card calc-card" title="Gráficos de Segmento">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Gráf. Segmento</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: GRANDEZAS E MEDIDAS -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">9. Grandezas e Medidas</h2>
+                    <div id="u9-6ano-container" class="horizontal-scroll-container">
+                        <div id="btn-6ano-u9-massa" class="lesson-card calc-card" title="Medidas de Massa e a Balança">
+                            <div class="lesson-icon"><i class="fas fa-weight-scale"></i></div>
+                            <div class="lesson-name">Massa</div>
+                        </div>
+                        <div id="btn-6ano-u9-tempo-temp" class="lesson-card calc-card" title="Medidas de Tempo e de Temperatura">
+                            <div class="lesson-icon"><i class="fas fa-clock"></i></div>
+                            <div class="lesson-name">Tempo/Temp.</div>
+                        </div>
+                        <div id="btn-6ano-u9-volume" class="lesson-card calc-card" title="Medindo o Espaço Ocupado (Volume)">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Volume</div>
+                        </div>
+                        <div id="btn-6ano-u9-capacidade" class="lesson-card calc-card" title="Medidas de Capacidade">
+                            <div class="lesson-icon"><i class="fas fa-flask"></i></div>
+                            <div class="lesson-name">Capacidade</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- FIM CONTEÚDO 6º ANO -->
+
+            <!-- ========================================== -->
+            <!-- CONTEÚDO DO 7º ANO                         -->
+            <!-- ========================================== -->
+            <div id="content-7ano" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: NÚMEROS NATURAIS E OPERAÇÃO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Naturais e Operações</h2>
+                    <div id="u1-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u1-seq" class="lesson-card calc-card" title="Sequências Numéricas e Padrões">
+                            <div class="lesson-icon"><i class="fas fa-list-ol"></i></div>
+                            <div class="lesson-name">Sequências</div>
+                        </div>
+                        <div id="btn-7ano-u1-divisores" class="lesson-card calc-card" title="Divisores de um Número">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Divisores</div>
+                        </div>
+                        <div id="btn-7ano-u1-criterios" class="lesson-card calc-card" title="Critérios de Divisibilidade (2, 3, 4, 5, 6, 9, 10)">
+                            <div class="lesson-icon"><i class="fas fa-list-check"></i></div>
+                            <div class="lesson-name">Divisibilidade</div>
+                        </div>
+                        <div id="btn-7ano-u1-multiplos" class="lesson-card calc-card" title="Múltiplos de um Número">
+                            <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="lesson-name">Múltiplos</div>
+                        </div>
+                        <div id="btn-7ano-u1-primos" class="lesson-card calc-card" title="Números Primos e Compostos">
+                            <div class="lesson-icon"><i class="fas fa-hashtag"></i></div>
+                            <div class="lesson-name">Primos/Comp.</div>
+                        </div>
+                        <div id="btn-7ano-u1-fatoracao" class="lesson-card calc-card" title="Decomposição em Fatores Primos">
+                            <div class="lesson-icon"><i class="fas fa-network-wired"></i></div>
+                            <div class="lesson-name">Fatoração</div>
+                        </div>
+                        <div id="btn-7ano-u1-mdc" class="lesson-card calc-card" title="Máximo Divisor Comum (M.D.C.)">
+                            <div class="lesson-icon"><i class="fas fa-arrow-down-short-wide"></i></div>
+                            <div class="lesson-name">M.D.C.</div>
+                        </div>
+                        <div id="btn-7ano-u1-mmc" class="lesson-card calc-card" title="Mínimo Múltiplo Comum (M.M.C.)">
+                            <div class="lesson-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+                            <div class="lesson-name">M.M.C.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: NÚMEROS INTEIROS (Z) -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Números Inteiros (ℤ)</h2>
+                    <div id="u2-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u2-reta" class="lesson-card calc-card" title="Reta Numérica e Comparação">
+                            <div class="lesson-icon"><i class="fas fa-arrows-left-right-to-line"></i></div>
+                            <div class="lesson-name">Reta e Comp.</div>
+                        </div>
+                        <div id="btn-7ano-u2-modulo" class="lesson-card calc-card" title="Módulo, Valor Absoluto e Opostos">
+                            <div class="lesson-icon"><i class="fas fa-arrows-left-right"></i></div>
+                            <div class="lesson-name">Módulo/Opostos</div>
+                        </div>
+                        <div id="btn-7ano-u2-algebrica" class="lesson-card calc-card" title="Adição Algébrica (Simplificação)">
+                            <div class="lesson-icon"><i class="fas fa-list-ol"></i></div>
+                            <div class="lesson-name">Adição Algébrica</div>
+                        </div>
+                        <div id="btn-7ano-u2-potencia" class="lesson-card calc-card" title="Potenciação em Z">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Potenciação</div>
+                        </div>
+                        <div id="btn-7ano-u2-raiz" class="lesson-card calc-card" title="Raiz Quadrada Exata em Z">
+                            <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+                            <div class="lesson-name">Raiz Quadrada</div>
+                        </div>
+                        <div id="btn-7ano-u2-expr" class="lesson-card calc-card" title="Expressões Numéricas">
+                            <div class="lesson-icon"><i class="fas fa-laptop-code"></i></div>
+                            <div class="lesson-name">Expressões</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: SIMETRIA E TRANSFORMAÇÕES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Simetria e Transf.</h2>
+                    <div id="u3-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u3-simetria" class="lesson-card calc-card" title="Ideia de Simetria e Tipos">
+                            <div class="lesson-icon"><i class="fas fa-object-group"></i></div>
+                            <div class="lesson-name">Simetria</div>
+                        </div>
+                        <div id="btn-7ano-u3-ampliacao" class="lesson-card calc-card" title="Ampliação de Figuras">
+                            <div class="lesson-icon"><i class="fas fa-expand-arrows-alt"></i></div>
+                            <div class="lesson-name">Ampliação</div>
+                        </div>
+                        <div id="btn-7ano-u3-plano" class="lesson-card calc-card" title="Sistema de Coordenadas e Reflexão">
+                            <div class="lesson-icon"><i class="fas fa-border-all"></i></div>
+                            <div class="lesson-name">Plano Cartesiano</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: NÚMEROS RACIONAIS (Q) -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Números Racionais (ℚ)</h2>
+                    <div id="u4-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u4-conceito" class="lesson-card calc-card" title="Módulo e Reta Numérica Racional">
+                            <div class="lesson-icon"><i class="fas fa-ruler"></i></div>
+                            <div class="lesson-name">Conceitos e Reta</div>
+                        </div>
+                        <div id="btn-7ano-u4-adicao" class="lesson-card calc-card" title="Adição Algébrica de Racionais">
+                            <div class="lesson-icon"><i class="fas fa-plus-minus"></i></div>
+                            <div class="lesson-name">Adição/Subtração</div>
+                        </div>
+                        <div id="btn-7ano-u4-mult-div" class="lesson-card calc-card" title="Multiplicação e Divisão (Frações e Decimais)">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Mult./Divisão</div>
+                        </div>
+                        <div id="btn-7ano-u4-pot-raiz" class="lesson-card calc-card" title="Potência com Expoente Negativo e Raiz">
+                            <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+                            <div class="lesson-name">Potência/Raiz</div>
+                        </div>
+                        <div id="btn-7ano-u4-medias" class="lesson-card calc-card" title="Média Aritmética e Média Ponderada">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Médias</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: ÁLGEBRA E EQUAÇÕES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Álgebra e Equações</h2>
+                    <div id="u5-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u5-expr" class="lesson-card calc-card" title="Linguagem Algébrica e Variáveis">
+                            <div class="lesson-icon"><i class="fas fa-xmark"></i></div>
+                            <div class="lesson-name">Expr. Algébricas</div>
+                        </div>
+                        <div id="btn-7ano-u5-igualdade" class="lesson-card calc-card" title="Propriedades da Igualdade">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Igualdade</div>
+                        </div>
+                        <div id="btn-7ano-u5-raiz-eq" class="lesson-card calc-card" title="Conjunto Universo e Raiz da Equação">
+                            <div class="lesson-icon"><i class="fas fa-magnifying-glass"></i></div>
+                            <div class="lesson-name">Raiz da Equação</div>
+                        </div>
+                        <div id="btn-7ano-u5-eq1grau" class="lesson-card calc-card" title="Resolvendo Equações do 1º Grau">
+                            <div class="lesson-icon"><i class="fas fa-scale-balanced"></i></div>
+                            <div class="lesson-name">Eq. do 1º Grau</div>
+                        </div>
+                        <div id="btn-7ano-u5-problemas" class="lesson-card calc-card" title="Equações na Resolução de Problemas">
+                            <div class="lesson-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="lesson-name">Prob. com Eq.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: FIGURAS PLANAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Figuras Planas</h2>
+                    <div id="u6-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u6-ang-class" class="lesson-card calc-card" title="Definição e Classificação de Ângulos">
+                            <div class="lesson-icon"><i class="fas fa-angle-right"></i></div>
+                            <div class="lesson-name">Classif. Ângulos</div>
+                        </div>
+                        <div id="btn-7ano-u6-ang-rel" class="lesson-card calc-card" title="Ângulos Complementares, Suplementares e OPV">
+                            <div class="lesson-icon"><i class="fas fa-object-ungroup"></i></div>
+                            <div class="lesson-name">Relações de Âng.</div>
+                        </div>
+                        <div id="btn-7ano-u6-transversal" class="lesson-card calc-card" title="Retas Paralelas Cortadas por Transversal">
+                            <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+                            <div class="lesson-name">Transversais</div>
+                        </div>
+                        <div id="btn-7ano-u6-triangulos" class="lesson-card calc-card" title="Condição de Existência e Soma dos Internos">
+                            <div class="lesson-icon"><i class="fas fa-caret-up"></i></div>
+                            <div class="lesson-name">Triângulos</div>
+                        </div>
+                        <div id="btn-7ano-u6-poligonos" class="lesson-card calc-card" title="Ângulos de Polígonos Regulares">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Polígonos Reg.</div>
+                        </div>
+                        <div id="btn-7ano-u6-circ" class="lesson-card calc-card" title="Comprimento da Circunferência e o Pi">
+                            <div class="lesson-icon"><i class="far fa-circle"></i></div>
+                            <div class="lesson-name">Circunferência</div>
+                        </div>
+                        <div id="btn-7ano-u6-construcoes" class="lesson-card calc-card" title="Construções Geométricas">
+                            <div class="lesson-icon"><i class="fas fa-compass"></i></div>
+                            <div class="lesson-name">Construções</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: GRANDEZAS PROPORCIONAIS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Proporcionalidade</h2>
+                    <div id="u7-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u7-razao" class="lesson-card calc-card" title="Razões (Decimal e Percentual)">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Razão</div>
+                        </div>
+                        <div id="btn-7ano-u7-proporcao" class="lesson-card calc-card" title="Propriedades e Grandezas Proporcionais">
+                            <div class="lesson-icon"><i class="fas fa-scale-unbalanced"></i></div>
+                            <div class="lesson-name">Proporção</div>
+                        </div>
+                        <div id="btn-7ano-u7-regra3-simples" class="lesson-card calc-card" title="Regra de Três Simples">
+                            <div class="lesson-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="lesson-name">R. Três Simples</div>
+                        </div>
+                        <div id="btn-7ano-u7-regra3-comp" class="lesson-card calc-card" title="Regra de Três Composta">
+                            <div class="lesson-icon"><i class="fas fa-balance-scale"></i></div>
+                            <div class="lesson-name">R. Três Comp.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: ESTATÍSTICA E PROBABILIDADE -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Estatística e Prob.</h2>
+                    <div id="u8-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u8-porcentagem" class="lesson-card calc-card" title="Porcentagem na Calculadora">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">Porcentagem</div>
+                        </div>
+                        <div id="btn-7ano-u8-prob" class="lesson-card calc-card" title="Experimento Aleatório e Probabilidade">
+                            <div class="lesson-icon"><i class="fas fa-dice"></i></div>
+                            <div class="lesson-name">Probabilidade</div>
+                        </div>
+                        <div id="btn-7ano-u8-estat" class="lesson-card calc-card" title="Medidas e Pesquisa Estatística">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Estatística</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: ÁREA E VOLUME -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">9. Área e Volume</h2>
+                    <div id="u9-7ano-container" class="horizontal-scroll-container">
+                        <div id="btn-7ano-u9-area-ret" class="lesson-card calc-card" title="Área de Retângulo e Quadrado">
+                            <div class="lesson-icon"><i class="far fa-square"></i></div>
+                            <div class="lesson-name">Área Quad/Ret</div>
+                        </div>
+                        <div id="btn-7ano-u9-area-polig" class="lesson-card calc-card" title="Área do Paralelogramo, Triângulo e Trapézio">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Área Polígonos</div>
+                        </div>
+                        <div id="btn-7ano-u9-volume" class="lesson-card calc-card" title="Volume do Bloco Retangular e Cubo">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Volume</div>
+                        </div>
+                        <div id="btn-7ano-u9-unidades" class="lesson-card calc-card" title="Unidades de Medida de Volume">
+                            <div class="lesson-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div class="lesson-name">Unid. Volume</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- FIM CONTEÚDO 7º ANO -->
+
+           <!-- ========================================== -->
+            <!-- CONTEÚDO DO 8º ANO                         -->
+            <!-- ========================================== -->
+            <div id="content-8ano" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: NÚMEROS REAIS E PORCENTAGEM -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Reais e Porcentagem</h2>
+                    <div id="u1-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u1-reais" class="lesson-card calc-card" title="Conjunto dos Números Reais (R) e Reta Numérica">
+                            <div class="lesson-icon"><i class="fas fa-infinity"></i></div>
+                            <div class="lesson-name">Números Reais</div>
+                        </div>
+                        <div id="btn-8ano-u1-dizimas-simples" class="lesson-card calc-card" title="Fração Geratriz de Dízimas Simples">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Dízima Simples</div>
+                        </div>
+                        <div id="btn-8ano-u1-dizimas-comp" class="lesson-card calc-card" title="Fração Geratriz de Dízimas Compostas">
+                            <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+                            <div class="lesson-name">Dízima Composta</div>
+                        </div>
+                        <div id="btn-8ano-u1-porc" class="lesson-card calc-card" title="Porcentagem">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">Porcentagem</div>
+                        </div>
+                        <div id="btn-8ano-u1-juros" class="lesson-card calc-card" title="Juros Simples">
+                            <div class="lesson-icon"><i class="fas fa-sack-dollar"></i></div>
+                            <div class="lesson-name">Juros Simples</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: POTÊNCIAS E RAÍZES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Potências e Raízes</h2>
+                    <div id="u2-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u2-pot" class="lesson-card calc-card" title="Potência com Expoente Inteiro e Negativo">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Potenciação</div>
+                        </div>
+                        <div id="btn-8ano-u2-prop-pot" class="lesson-card calc-card" title="Propriedades da Potenciação">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Propriedades</div>
+                        </div>
+                        <div id="btn-8ano-u2-notacao" class="lesson-card calc-card" title="Notação Científica e Base 10">
+                            <div class="lesson-icon"><i class="fas fa-microscope"></i></div>
+                            <div class="lesson-name">Not. Científica</div>
+                        </div>
+                        <div id="btn-8ano-u2-quadrados" class="lesson-card calc-card" title="Números Quadrados Perfeitos">
+                            <div class="lesson-icon"><i class="fas fa-th"></i></div>
+                            <div class="lesson-name">Quad. Perfeitos</div>
+                        </div>
+                        <div id="btn-8ano-u2-raiz-exata" class="lesson-card calc-card" title="Raiz Quadrada Exata e Aproximada">
+                            <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+                            <div class="lesson-name">Raiz Quadrada</div>
+                        </div>
+                        <div id="btn-8ano-u2-raiz-enesima" class="lesson-card calc-card" title="Raiz Cúbica e Raízes Enésimas">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Raiz Cúbica/Enésima</div>
+                        </div>
+                        <div id="btn-8ano-u2-pot-frac" class="lesson-card calc-card" title="Potência com Expoente Fracionário">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Exp. Fracionário</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: ÂNGULOS E TRIÂNGULOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Ângulos e Triângulos</h2>
+                    <div id="u3-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u3-angulos" class="lesson-card calc-card" title="Adjacentes, Complementares, Suplementares e OPV">
+                            <div class="lesson-icon"><i class="fas fa-angle-double-right"></i></div>
+                            <div class="lesson-name">Tipos de Ângulos</div>
+                        </div>
+                        <div id="btn-8ano-u3-triang-elem" class="lesson-card calc-card" title="Elementos e Classificação de Triângulos">
+                            <div class="lesson-icon"><i class="fas fa-play"></i></div>
+                            <div class="lesson-name">Triângulos</div>
+                        </div>
+                        <div id="btn-8ano-u3-cevianas" class="lesson-card calc-card" title="Altura, Mediana, Bissetriz e Mediatriz">
+                            <div class="lesson-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div class="lesson-name">Cevianas</div>
+                        </div>
+                        <div id="btn-8ano-u3-congruencia" class="lesson-card calc-card" title="Congruência e Propriedades (Isósceles/Equilátero)">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Congruência</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: CÁLCULOS ALGÉBRICOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Cálculos Algébricos</h2>
+                    <div id="u4-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u4-exp" class="lesson-card calc-card" title="Expressões Algébricas e Valor Numérico">
+                            <div class="lesson-icon"><i class="fas fa-font"></i></div>
+                            <div class="lesson-name">Expressões</div>
+                        </div>
+                        <div id="btn-8ano-u4-monomios" class="lesson-card calc-card" title="Monômios: Adição, Subtração, Mult, Div, Potência">
+                            <div class="lesson-icon"><i class="fas fa-xmark"></i></div>
+                            <div class="lesson-name">Monômios</div>
+                        </div>
+                        <div id="btn-8ano-u4-polinomios" class="lesson-card calc-card" title="Polinômios: Adição, Subtração, Mult e Divisão">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Polinômios</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: EQUAÇÕES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Equações e Sistemas</h2>
+                    <div id="u5-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u5-eq1" class="lesson-card calc-card" title="Equação do 1º Grau com 1 Incógnita">
+                            <div class="lesson-icon"><i class="fas fa-scale-balanced"></i></div>
+                            <div class="lesson-name">Eq. 1º Grau</div>
+                        </div>
+                        <div id="btn-8ano-u5-eq-frac" class="lesson-card calc-card" title="Equação Fracionária e Literal">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Eq. Fracionária</div>
+                        </div>
+                        <div id="btn-8ano-u5-eq2-incog" class="lesson-card calc-card" title="Equação do 1º Grau com 2 Incógnitas">
+                            <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+                            <div class="lesson-name">Eq. 2 Incógnitas</div>
+                        </div>
+                        <div id="btn-8ano-u5-sistemas" class="lesson-card calc-card" title="Sistemas (Método da Substituição e Adição)">
+                            <div class="lesson-icon"><i class="fas fa-bars-staggered"></i></div>
+                            <div class="lesson-name">Sistemas</div>
+                        </div>
+                        <div id="btn-8ano-u5-eq2-grau" class="lesson-card calc-card" title="Equação do 2º Grau (ax² + c = 0)">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Eq. 2º Grau</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: POLÍGONOS E PLANO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Polígonos e Plano</h2>
+                    <div id="u6-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u6-poligonos" class="lesson-card calc-card" title="Elementos e Diagonais">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Polígonos</div>
+                        </div>
+                        <div id="btn-8ano-u6-ang-int-ext" class="lesson-card calc-card" title="Soma dos Ângulos Internos e Externos">
+                            <div class="lesson-icon"><i class="fas fa-vector-square"></i></div>
+                            <div class="lesson-name">Âng. Int/Ext</div>
+                        </div>
+                        <div id="btn-8ano-u6-quad" class="lesson-card calc-card" title="Propriedades dos Quadriláteros (Trapézio, Paralelogramo)">
+                            <div class="lesson-icon"><i class="fas fa-square"></i></div>
+                            <div class="lesson-name">Quadriláteros</div>
+                        </div>
+                        <div id="btn-8ano-u6-transf" class="lesson-card calc-card" title="Transformações: Reflexão, Translação, Rotação">
+                            <div class="lesson-icon"><i class="fas fa-sync-alt"></i></div>
+                            <div class="lesson-name">Transformações</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: CONTAGEM E ESTATÍSTICA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Prob. e Estatística</h2>
+                    <div id="u7-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u7-contagem" class="lesson-card calc-card" title="Princípio Fundamental da Contagem">
+                            <div class="lesson-icon"><i class="fas fa-network-wired"></i></div>
+                            <div class="lesson-name">Contagem</div>
+                        </div>
+                        <div id="btn-8ano-u7-prob" class="lesson-card calc-card" title="Espaço Amostral, Evento e Probabilidade">
+                            <div class="lesson-icon"><i class="fas fa-dice"></i></div>
+                            <div class="lesson-name">Probabilidade</div>
+                        </div>
+                        <div id="btn-8ano-u7-estatistica" class="lesson-card calc-card" title="Estatística Básica e Variáveis">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Estatística</div>
+                        </div>
+                        <div id="btn-8ano-u7-medidas" class="lesson-card calc-card" title="Média, Moda, Mediana e Amplitude">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Medidas Est.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: ÁREA, VOLUME E CAPACIDADE -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Área e Volume</h2>
+                    <div id="u8-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u8-area" class="lesson-card calc-card" title="Área de Polígonos, Círculo e Circunferência">
+                            <div class="lesson-icon"><i class="far fa-circle"></i></div>
+                            <div class="lesson-name">Área Planas</div>
+                        </div>
+                        <div id="btn-8ano-u8-volume" class="lesson-card calc-card" title="Volume do Cubo, Bloco e Cilindro">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Volume</div>
+                        </div>
+                        <div id="btn-8ano-u8-capacidade" class="lesson-card calc-card" title="Unidades de Capacidade (Litros, m³)">
+                            <div class="lesson-icon"><i class="fas fa-flask"></i></div>
+                            <div class="lesson-name">Capacidade</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: GRANDEZAS -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">9. Estudos de Grandezas</h2>
+                    <div id="u9-8ano-container" class="horizontal-scroll-container">
+                        <div id="btn-8ano-u9-grandezas" class="lesson-card calc-card" title="Razão, Proporção e Grandezas">
+                            <div class="lesson-icon"><i class="fas fa-scale-unbalanced"></i></div>
+                            <div class="lesson-name">Grandezas</div>
+                        </div>
+                        <div id="btn-8ano-u9-razoes" class="lesson-card calc-card" title="Velocidade, Escala e Densidade">
+                            <div class="lesson-icon"><i class="fas fa-gauge-high"></i></div>
+                            <div class="lesson-name">Razões Especiais</div>
+                        </div>
+                        <div id="btn-8ano-u9-regra3-simples" class="lesson-card calc-card" title="Regra de Três Simples">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">R. de 3 Simples</div>
+                        </div>
+                        <div id="btn-8ano-u9-regra3-comp" class="lesson-card calc-card" title="Regra de Três Composta">
+                            <div class="lesson-icon"><i class="fas fa-balance-scale"></i></div>
+                            <div class="lesson-name">R. de 3 Comp.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- FIM CONTEÚDO 8º ANO -->
+
+            <!-- ========================================== -->
+            <!-- CONTEÚDO DO 9º ANO                         -->
+            <!-- ========================================== -->
+            <div id="content-9ano" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: NÚMEROS REAIS, POTÊNCIAS E RADICAIS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Reais e Radicais</h2>
+                    <div id="u1-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u1-pi" class="lesson-card calc-card" title="O Número Pi e Geometria">
+                            <div class="lesson-icon"><i class="fas fa-circle-notch"></i></div>
+                            <div class="lesson-name">Número Pi (π)</div>
+                        </div>
+                        <div id="btn-9ano-u1-op-reais" class="lesson-card calc-card" title="Operações com Números Reais">
+                            <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+                            <div class="lesson-name">Op. em Reais</div>
+                        </div>
+                        <div id="btn-9ano-u1-pot-nat" class="lesson-card calc-card" title="Propriedades das Potências">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Prop. Potências</div>
+                        </div>
+                        <div id="btn-9ano-u1-pot-int" class="lesson-card calc-card" title="Potência com Expoente Inteiro Negativo">
+                            <div class="lesson-icon"><i class="fas fa-retweet"></i></div>
+                            <div class="lesson-name">Exp. Negativo</div>
+                        </div>
+                        <div id="btn-9ano-u1-notacao" class="lesson-card calc-card" title="Notação Científica">
+                            <div class="lesson-icon"><i class="fas fa-microscope"></i></div>
+                            <div class="lesson-name">Not. Científica</div>
+                        </div>
+                        <div id="btn-9ano-u1-raiz-n" class="lesson-card calc-card" title="Raiz Enésima de um Número Real">
+                            <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+                            <div class="lesson-name">Raiz Enésima</div>
+                        </div>
+                        <div id="btn-9ano-u1-prop-rad" class="lesson-card calc-card" title="Propriedades do Radical">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Prop. Radicais</div>
+                        </div>
+                        <div id="btn-9ano-u1-simp-rad" class="lesson-card calc-card" title="Simplificando Radicais">
+                            <div class="lesson-icon"><i class="fas fa-compress-alt"></i></div>
+                            <div class="lesson-name">Simpl. Radicais</div>
+                        </div>
+                        <div id="btn-9ano-u1-fator-ext" class="lesson-card calc-card" title="Introduzindo Fator Externo no Radical">
+                            <div class="lesson-icon"><i class="fas fa-sign-in-alt"></i></div>
+                            <div class="lesson-name">Fator Externo</div>
+                        </div>
+                        <div id="btn-9ano-u1-adic-rad" class="lesson-card calc-card" title="Adição Algébrica de Radicais">
+                            <div class="lesson-icon"><i class="fas fa-plus-minus"></i></div>
+                            <div class="lesson-name">Adição Radicais</div>
+                        </div>
+                        <div id="btn-9ano-u1-mult-mesmo" class="lesson-card calc-card" title="Mult. e Divisão de Radicais com Mesmo Índice">
+                            <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                            <div class="lesson-name">Mult/Div (=) Índice</div>
+                        </div>
+                        <div id="btn-9ano-u1-red-rad" class="lesson-card calc-card" title="Redução de Radicais ao Mesmo Índice">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Redução de Índice</div>
+                        </div>
+                        <div id="btn-9ano-u1-mult-dif" class="lesson-card calc-card" title="Mult. e Divisão de Radicais com Índices Diferentes">
+                            <div class="lesson-icon"><i class="fas fa-not-equal"></i></div>
+                            <div class="lesson-name">Mult/Div (≠) Índice</div>
+                        </div>
+                        <div id="btn-9ano-u1-pot-rad" class="lesson-card calc-card" title="Potenciação de Radicais">
+                            <div class="lesson-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="lesson-name">Pot. de Radicais</div>
+                        </div>
+                        <div id="btn-9ano-u1-racionaliza" class="lesson-card calc-card" title="Racionalização de Denominadores">
+                            <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+                            <div class="lesson-name">Racionalização</div>
+                        </div>
+                        <div id="btn-9ano-u1-exp-frac" class="lesson-card calc-card" title="Potência com Expoente Racional (Fração)">
+                            <div class="lesson-icon"><i class="fas fa-percentage"></i></div>
+                            <div class="lesson-name">Exp. Racional</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: PRODUTOS NOTÁVEIS E FATORAÇÃO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Produtos e Fatoração</h2>
+                    <div id="u2-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u2-quad-soma" class="lesson-card calc-card" title="Quadrado da Soma de Dois Termos">
+                            <div class="lesson-icon"><i class="fas fa-plus-square"></i></div>
+                            <div class="lesson-name">Quadrado da Soma</div>
+                        </div>
+                        <div id="btn-9ano-u2-quad-dif" class="lesson-card calc-card" title="Quadrado da Diferença de Dois Termos">
+                            <div class="lesson-icon"><i class="fas fa-minus-square"></i></div>
+                            <div class="lesson-name">Quadrado da Dif.</div>
+                        </div>
+                        <div id="btn-9ano-u2-prod-soma-dif" class="lesson-card calc-card" title="Produto da Soma pela Diferença">
+                            <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                            <div class="lesson-name">Produto da Soma/Dif</div>
+                        </div>
+                        <div id="btn-9ano-u2-cubo" class="lesson-card calc-card" title="Cubo da Soma e da Diferença">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Cubo da Soma/Dif</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-evid" class="lesson-card calc-card" title="Fator Comum em Evidência">
+                            <div class="lesson-icon"><i class="fas fa-share-square"></i></div>
+                            <div class="lesson-name">Fator Evidência</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-agrup" class="lesson-card calc-card" title="Fatoração por Agrupamento">
+                            <div class="lesson-icon"><i class="fas fa-object-group"></i></div>
+                            <div class="lesson-name">Agrupamento</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-dif-quad" class="lesson-card calc-card" title="Diferença de Dois Quadrados">
+                            <div class="lesson-icon"><i class="fas fa-clone"></i></div>
+                            <div class="lesson-name">Dif. 2 Quadrados</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-tqp" class="lesson-card calc-card" title="Trinômio Quadrado Perfeito">
+                            <div class="lesson-icon"><i class="fas fa-check-square"></i></div>
+                            <div class="lesson-name">Trinômio Perfeito</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-cubos" class="lesson-card calc-card" title="Soma ou Diferença de Dois Cubos">
+                            <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="lesson-name">Soma/Dif. Cubos</div>
+                        </div>
+                        <div id="btn-9ano-u2-fator-eq" class="lesson-card calc-card" title="Usando Fatoração em Equações">
+                            <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+                            <div class="lesson-name">Fatorando Equações</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: EQUAÇÕES DO 2° GRAU -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Equações 2º Grau</h2>
+                    <div id="u3-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u3-conceito" class="lesson-card calc-card" title="Conceito e Forma Reduzida">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Conceito e Forma</div>
+                        </div>
+                        <div id="btn-9ano-u3-incompletas" class="lesson-card calc-card" title="Resolução de Eq. Incompletas">
+                            <div class="lesson-icon"><i class="fas fa-unlink"></i></div>
+                            <div class="lesson-name">Eq. Incompletas</div>
+                        </div>
+                        <div id="btn-9ano-u3-completas" class="lesson-card calc-card" title="Resolução de Eq. Completas (Bhaskara)">
+                            <div class="lesson-icon"><i class="fas fa-link"></i></div>
+                            <div class="lesson-name">Eq. Completas</div>
+                        </div>
+                        <div id="btn-9ano-u3-soma-raizes" class="lesson-card calc-card" title="Soma das Raízes">
+                            <div class="lesson-icon"><i class="fas fa-plus"></i></div>
+                            <div class="lesson-name">Soma das Raízes</div>
+                        </div>
+                        <div id="btn-9ano-u3-prod-raizes" class="lesson-card calc-card" title="Produto das Raízes">
+                            <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                            <div class="lesson-name">Produto Raízes</div>
+                        </div>
+                        <div id="btn-9ano-u3-montar-eq" class="lesson-card calc-card" title="Escrevendo Eq. com Raízes Conhecidas">
+                            <div class="lesson-icon"><i class="fas fa-pen-nib"></i></div>
+                            <div class="lesson-name">Montar Equação</div>
+                        </div>
+                        <div id="btn-9ano-u3-biquadrada" class="lesson-card calc-card" title="Equações Biquadradas">
+                            <div class="lesson-icon"><i class="fas fa-x-ray"></i></div>
+                            <div class="lesson-name">Biquadradas</div>
+                        </div>
+                        <div id="btn-9ano-u3-irracionais" class="lesson-card calc-card" title="Equações Irracionais">
+                            <div class="lesson-icon"><i class="fas fa-square-root-alt"></i></div>
+                            <div class="lesson-name">Eq. Irracionais</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: RELAÇÕES ENTRE ÂNGULOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Relações de Ângulos</h2>
+                    <div id="u4-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u4-transversais" class="lesson-card calc-card" title="Ângulos: OPV, Adjacentes, Correspondentes">
+                            <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+                            <div class="lesson-name">Transversais 1</div>
+                        </div>
+                        <div id="btn-9ano-u4-alt-colat" class="lesson-card calc-card" title="Ângulos Alternos e Colaterais">
+                            <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="lesson-name">Transversais 2</div>
+                        </div>
+                        <div id="btn-9ano-u4-pos-reta" class="lesson-card calc-card" title="Posições de Reta em Circunferência">
+                            <div class="lesson-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="lesson-name">Reta e Circunf.</div>
+                        </div>
+                        <div id="btn-9ano-u4-ang-central" class="lesson-card calc-card" title="Arco e Ângulo Central">
+                            <div class="lesson-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="lesson-name">Arco/Âng Central</div>
+                        </div>
+                        <div id="btn-9ano-u4-ang-inscrito" class="lesson-card calc-card" title="Ângulo Inscrito na Circunferência">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Âng. Inscrito</div>
+                        </div>
+                        <div id="btn-9ano-u4-ang-fora" class="lesson-card calc-card" title="Ângulos com Vértices Fora da Circunferência">
+                            <div class="lesson-icon"><i class="fas fa-external-link-alt"></i></div>
+                            <div class="lesson-name">Vértice Externo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: PROPORÇÃO E SEMELHANÇA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Semelhança</h2>
+                    <div id="u5-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u5-razao-seg" class="lesson-card calc-card" title="Razão e Segmentos Proporcionais">
+                            <div class="lesson-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                            <div class="lesson-name">Razão Segmentos</div>
+                        </div>
+                        <div id="btn-9ano-u5-feixe" class="lesson-card calc-card" title="Feixe de Retas Paralelas">
+                            <div class="lesson-icon"><i class="fas fa-stream"></i></div>
+                            <div class="lesson-name">Feixe Paralelas</div>
+                        </div>
+                        <div id="btn-9ano-u5-tales" class="lesson-card calc-card" title="Teorema de Tales">
+                            <div class="lesson-icon"><i class="fas fa-align-justify"></i></div>
+                            <div class="lesson-name">Teorema de Tales</div>
+                        </div>
+                        <div id="btn-9ano-u5-tales-tri" class="lesson-card calc-card" title="Teorema de Tales nos Triângulos">
+                            <div class="lesson-icon"><i class="fas fa-caret-up"></i></div>
+                            <div class="lesson-name">Tales no Triâng.</div>
+                        </div>
+                        <div id="btn-9ano-u5-bissetriz" class="lesson-card calc-card" title="Teorema da Bissetriz Interna">
+                            <div class="lesson-icon"><i class="fas fa-cut"></i></div>
+                            <div class="lesson-name">Bissetriz Interna</div>
+                        </div>
+                        <div id="btn-9ano-u5-polig-semelh" class="lesson-card calc-card" title="Polígonos Semelhantes">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Políg. Semelhantes</div>
+                        </div>
+                        <div id="btn-9ano-u5-tri-semelh" class="lesson-card calc-card" title="Teorema Fundamental da Semelhança">
+                            <div class="lesson-icon"><i class="fas fa-clone"></i></div>
+                            <div class="lesson-name">Semelh. Triâng.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: ESTATÍSTICA E PROBABILIDADE -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Prob. e Estatística</h2>
+                    <div id="u6-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u6-porc-juros" class="lesson-card calc-card" title="Porcentagem e Juros">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">Porc. e Juros</div>
+                        </div>
+                        <div id="btn-9ano-u6-eventos" class="lesson-card calc-card" title="Eventos Dependentes e Independentes">
+                            <div class="lesson-icon"><i class="fas fa-dice"></i></div>
+                            <div class="lesson-name">Eventos Prob.</div>
+                        </div>
+                        <div id="btn-9ano-u6-graficos" class="lesson-card calc-card" title="Analisando Gráficos">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Análise Gráficos</div>
+                        </div>
+                        <div id="btn-9ano-u6-pesquisa" class="lesson-card calc-card" title="Planejando uma Pesquisa">
+                            <div class="lesson-icon"><i class="fas fa-clipboard-list"></i></div>
+                            <div class="lesson-name">Plan. Pesquisa</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: RELAÇÕES MÉTRICAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Rel. Métricas</h2>
+                    <div id="u7-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u7-pitagoras" class="lesson-card calc-card" title="Teorema de Pitágoras">
+                            <div class="lesson-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div class="lesson-name">Teo. Pitágoras</div>
+                        </div>
+                        <div id="btn-9ano-u7-aplic-pitagoras" class="lesson-card calc-card" title="Aplicações de Pitágoras">
+                            <div class="lesson-icon"><i class="fas fa-building"></i></div>
+                            <div class="lesson-name">Aplic. Pitágoras</div>
+                        </div>
+                        <div id="btn-9ano-u7-rel-triang" class="lesson-card calc-card" title="Rel. Métricas no Triângulo Retângulo">
+                            <div class="lesson-icon"><i class="fas fa-drafting-compass"></i></div>
+                            <div class="lesson-name">Rel. Triângulo</div>
+                        </div>
+                        <div id="btn-9ano-u7-comp-arco" class="lesson-card calc-card" title="Medida de Comprimento de Arco">
+                            <div class="lesson-icon"><i class="fas fa-rainbow"></i></div>
+                            <div class="lesson-name">Comp. Arco</div>
+                        </div>
+                        <div id="btn-9ano-u7-cordas" class="lesson-card calc-card" title="Relação entre Cordas na Circunferência">
+                            <div class="lesson-icon"><i class="fas fa-circle-nodes"></i></div>
+                            <div class="lesson-name">Rel. Cordas</div>
+                        </div>
+                        <div id="btn-9ano-u7-sec-tang" class="lesson-card calc-card" title="Secantes e Tangentes">
+                            <div class="lesson-icon"><i class="fas fa-circle"></i></div>
+                            <div class="lesson-name">Secantes/Tang.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: FIGURAS, ESPAÇO E VISTAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Área, Espaço e Vistas</h2>
+                    <div id="u8-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u8-polig-ins" class="lesson-card calc-card" title="Polígonos Inscritos e Relações Métricas">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Políg. Inscritos</div>
+                        </div>
+                        <div id="btn-9ano-u8-const-polig" class="lesson-card calc-card" title="Construção de Polígonos Regulares">
+                            <div class="lesson-icon"><i class="fas fa-compass"></i></div>
+                            <div class="lesson-name">Const. Polígonos</div>
+                        </div>
+                        <div id="btn-9ano-u8-area-polig" class="lesson-card calc-card" title="Área de Polígono Regular">
+                            <div class="lesson-icon"><i class="fas fa-vector-square"></i></div>
+                            <div class="lesson-name">Área Polígonos</div>
+                        </div>
+                        <div id="btn-9ano-u8-area-circ" class="lesson-card calc-card" title="Área do Círculo e Setor Circular">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Área Círculo/Setor</div>
+                        </div>
+                        <div id="btn-9ano-u8-proj-ort" class="lesson-card calc-card" title="Projeção e Vistas Ortogonais">
+                            <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+                            <div class="lesson-name">Projeção/Vistas</div>
+                        </div>
+                        <div id="btn-9ano-u8-volume" class="lesson-card calc-card" title="Volume de Prismas e Cilindros">
+                            <div class="lesson-icon"><i class="fas fa-database"></i></div>
+                            <div class="lesson-name">Vol. Prisma/Cil.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: FUNÇÕES -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">9. Funções</h2>
+                    <div id="u9-9ano-container" class="horizontal-scroll-container">
+                        <div id="btn-9ano-u9-dominio" class="lesson-card calc-card" title="Domínio e Conjunto Imagem">
+                            <div class="lesson-icon"><i class="fas fa-bezier-curve"></i></div>
+                            <div class="lesson-name">Domínio/Imagem</div>
+                        </div>
+                        <div id="btn-9ano-u9-func-afim" class="lesson-card calc-card" title="Função Afim e Linear">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Função Afim</div>
+                        </div>
+                        <div id="btn-9ano-u9-zero-afim" class="lesson-card calc-card" title="Zero da Função Afim">
+                            <div class="lesson-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="lesson-name">Zero Fun. Afim</div>
+                        </div>
+                        <div id="btn-9ano-u9-func-quad" class="lesson-card calc-card" title="Gráfico e Concavidade da Função Quadrática">
+                            <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="lesson-name">Func. Quadrática</div>
+                        </div>
+                        <div id="btn-9ano-u9-zero-quad" class="lesson-card calc-card" title="Zero da Função Quadrática">
+                            <div class="lesson-icon"><i class="fas fa-circle"></i></div>
+                            <div class="lesson-name">Zero Quadrática</div>
+                        </div>
+                        <div id="btn-9ano-u9-vertice" class="lesson-card calc-card" title="Ponto de Mínimo e Máximo (Vértice)">
+                            <div class="lesson-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                            <div class="lesson-name">Ponto Mín/Máx</div>
+                        </div>
+                    </div>
+                </div>
+
+		</div>
+
+  <!-- ========================================== -->
+            <!-- CONTEÚDO 1º EM                             -->
+            <!-- ========================================== -->
+            <div id="content-1em" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: CONJUNTOS E INTERVALOS REAIS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Conjuntos e Intervalos</h2>
+                    <div id="u1-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u1-conjuntos" class="lesson-card calc-card" title="Relações de Pertinência e Inclusão">
+                            <div class="lesson-icon"><i class="fas fa-object-group"></i></div>
+                            <div class="lesson-name">Teoria Conjuntos</div>
+                        </div>
+                        <div id="btn-1em-u1-op-conjuntos" class="lesson-card calc-card" title="União, Interseção, Diferença e Complementar">
+                            <div class="lesson-icon"><i class="fas fa-circle-notch"></i></div>
+                            <div class="lesson-name">Op. Conjuntos</div>
+                        </div>
+                        <div id="btn-1em-u1-conj-num" class="lesson-card calc-card" title="Conjuntos Numéricos (N, Z, Q, I, R) e Reta Real">
+                            <div class="lesson-icon"><i class="fas fa-infinity"></i></div>
+                            <div class="lesson-name">Conj. Numéricos</div>
+                        </div>
+                        <div id="btn-1em-u1-intervalos" class="lesson-card calc-card" title="Representação Geométrica e Algébrica de Intervalos">
+                            <div class="lesson-icon"><i class="fas fa-arrows-alt-h"></i></div>
+                            <div class="lesson-name">Intervalos Reais</div>
+                        </div>
+                        <div id="btn-1em-u1-op-interv" class="lesson-card calc-card" title="Operações com Intervalos Reais (União e Interseção)">
+                            <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+                            <div class="lesson-name">Op. Intervalos</div>
+                        </div>
+			<div id="btn-1em-u1-venn" class="lesson-card calc-card" title="Problemas com Conjuntos e Diagrama de Venn">
+    			    <div class="lesson-icon"><i class="fas fa-diagram-project"></i></div>
+   			           <div class="lesson-name">Diagrama de Venn</div>
+			</div>
+			
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: INTRODUÇÃO AO ESTUDO DAS FUNÇÕES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Introdução às Funções</h2>
+                    <div id="u2-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u2-cartesiano" class="lesson-card calc-card" title="Pares Ordenados, Produto Cartesiano e Relações Binárias">
+                            <div class="lesson-icon"><i class="fas fa-border-all"></i></div>
+                            <div class="lesson-name">Prod. Cartesiano</div>
+                        </div>
+                        <div id="btn-1em-u2-conceito" class="lesson-card calc-card" title="Definição Formal, Domínio, Contradomínio e Imagem">
+                            <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="lesson-name">Conceito Função</div>
+                        </div>
+                        <div id="btn-1em-u2-graficos" class="lesson-card calc-card" title="Estudo do Domínio e Imagem através do Gráfico">
+                            <div class="lesson-icon"><i class="fas fa-chart-area"></i></div>
+                            <div class="lesson-name">Análise Gráfica</div>
+                        </div>
+                        <div id="btn-1em-u2-crescimento" class="lesson-card calc-card" title="Funções Crescentes, Decrescentes e Constantes">
+                            <div class="lesson-icon"><i class="fas fa-arrow-trend-up"></i></div>
+                            <div class="lesson-name">Crescimento/Decr.</div>
+                        </div>
+                        <div id="btn-1em-u2-raizes" class="lesson-card calc-card" title="Raízes (ou zeros) de uma função">
+                            <div class="lesson-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="lesson-name">Raízes/Zeros</div>
+			</div>
+			<div id="btn-1em-u2-tipos" class="lesson-card calc-card" title="Função Injetora, Sobrejetora e Bijetora">
+    			    <div class="lesson-icon"><i class="fas fa-arrows-left-right"></i></div>
+    			    <div class="lesson-name">Tipos de Funções</div>
+			</div>
+			    <div id="btn-1em-u2-composta" class="lesson-card calc-card" title="Composição de Funções (f ∘ g)">
+    			    <div class="lesson-icon"><i class="fas fa-code-branch"></i></div>
+    			    <div class="lesson-name">Função Composta</div>
+			</div>
+			    <div id="btn-1em-u2-inversa" class="lesson-card calc-card" title="Função Inversa (f⁻¹) e Simetria">
+    			    <div class="lesson-icon"><i class="fas fa-right-left"></i></div>
+    			    <div class="lesson-name">Função Inversa</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: FUNÇÃO AFIM E QUADRÁTICA (APROFUNDAMENTO) -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Afim e Quadrática</h2>
+                    <div id="u3-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u3-afim-graf" class="lesson-card calc-card" title="Gráfico, Zero e Taxa de Variação (Coef. Angular)">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Gráfico F. Afim</div>
+                        </div>
+                        <div id="btn-1em-u3-afim-sinal" class="lesson-card calc-card" title="Estudo do Sinal da Função Afim">
+                            <div class="lesson-icon"><i class="fas fa-plus-minus"></i></div>
+                            <div class="lesson-name">Sinal F. Afim</div>
+                        </div>
+                        <div id="btn-1em-u3-ineq1" class="lesson-card calc-card" title="Inequações do 1º Grau (Produto e Quociente)">
+                            <div class="lesson-icon"><i class="fas fa-greater-than-equal"></i></div>
+                            <div class="lesson-name">Inequações 1º Grau</div>
+                        </div>
+                        <div id="btn-1em-u3-quad-graf" class="lesson-card calc-card" title="Gráfico (Parábola), Zeros e Concavidade">
+                            <div class="lesson-icon"><i class="fas fa-parabola"></i></div>
+                            <div class="lesson-name">Gráfico F. Quad.</div>
+                        </div>
+                        <div id="btn-1em-u3-vertice" class="lesson-card calc-card" title="Vértice da Parábola (Pontos de Máx/Mín em problemas reais)">
+                            <div class="lesson-icon"><i class="fas fa-arrow-up-right-dots"></i></div>
+                            <div class="lesson-name">Vértice Parábola</div>
+                        </div>
+                        <div id="btn-1em-u3-quad-sinal" class="lesson-card calc-card" title="Estudo do Sinal da Função Quadrática">
+                            <div class="lesson-icon"><i class="fas fa-adjust"></i></div>
+                            <div class="lesson-name">Sinal F. Quad.</div>
+                        </div>
+                        <div id="btn-1em-u3-ineq2" class="lesson-card calc-card" title="Inequações do 2º Grau">
+                            <div class="lesson-icon"><i class="fas fa-less-than-equal"></i></div>
+                            <div class="lesson-name">Inequações 2º Grau</div>
+			</div>
+			<div id="btn-1em-u3-afim-lei" class="lesson-card calc-card" title="Determinar Lei da Função Afim por 2 Pontos">
+    			    <div class="lesson-icon"><i class="fas fa-pen-nib"></i></div>
+    			    <div class="lesson-name">Lei da F. Afim</div>
+			</div>
+			    <div id="btn-1em-u3-modular" class="lesson-card calc-card" title="Função Modular, Gráfico e Equações Modulares">
+    			    <div class="lesson-icon"><i class="fas fa-grip-lines-vertical"></i></div>
+    			    <div class="lesson-name">Função Modular</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: FUNÇÃO EXPONENCIAL -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Função Exponencial</h2>
+                    <div id="u4-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u4-revisao" class="lesson-card calc-card" title="Revisão de Propriedades Fundamentais das Potências">
+                            <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+                            <div class="lesson-name">Rev. Potências</div>
+                        </div>
+                        <div id="btn-1em-u4-eq-exp" class="lesson-card calc-card" title="Resolução reduzindo à mesma base">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Eq. Exponenciais</div>
+                        </div>
+                        <div id="btn-1em-u4-func-exp" class="lesson-card calc-card" title="Definição, Domínio, Imagem e Gráfico">
+                            <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="lesson-name">A Função Exp.</div>
+                        </div>
+                        <div id="btn-1em-u4-aplic" class="lesson-card calc-card" title="Crescimento Populacional, Meia-vida e Biologia">
+                            <div class="lesson-icon"><i class="fas fa-bacteria"></i></div>
+                            <div class="lesson-name">Aplicações Exp.</div>
+			</div>
+			    <div id="btn-1em-u4-ineq-exp" class="lesson-card calc-card" title="Inequações Exponenciais">
+  			          <div class="lesson-icon"><i class="fas fa-greater-than-equal"></i></div>
+    			    <div class="lesson-name">Ineq. Exponencial</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: LOGARITMOS E FUNÇÃO LOGARÍTMICA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Logaritmos</h2>
+                    <div id="u5-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u5-def" class="lesson-card calc-card" title="Definição, Consequências e Condição de Existência">
+                            <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+                            <div class="lesson-name">Definição Log.</div>
+                        </div>
+                        <div id="btn-1em-u5-prop" class="lesson-card calc-card" title="Log. de Produto, Quociente e Potência">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Propriedades Log.</div>
+                        </div>
+                        <div id="btn-1em-u5-mudanca" class="lesson-card calc-card" title="Mudança de Base">
+                            <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="lesson-name">Mudança de Base</div>
+                        </div>
+                        <div id="btn-1em-u5-eq-log" class="lesson-card calc-card" title="Resolução de Equações Envolvendo Logaritmos">
+                            <div class="lesson-icon"><i class="fas fa-balance-scale"></i></div>
+                            <div class="lesson-name">Eq. Logarítmicas</div>
+                        </div>
+                        <div id="btn-1em-u5-func-log" class="lesson-card calc-card" title="Gráficos e Logaritmo como Função Inversa">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">A Função Log.</div>
+                        </div>
+                        <div id="btn-1em-u5-aplic-log" class="lesson-card calc-card" title="Escala Richter, pH e Acústica">
+                            <div class="lesson-icon"><i class="fas fa-globe-americas"></i></div>
+                            <div class="lesson-name">Aplicações Log.</div>
+                        </div>
+			    <div id="btn-1em-u5-ineq-log" class="lesson-card calc-card" title="Inequações Logarítmicas e Condição de Existência">
+    			    <div class="lesson-icon"><i class="fas fa-less-than-equal"></i></div>
+    			    <div class="lesson-name">Ineq. Logarítmica</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: SEQUÊNCIAS E PROGRESSÕES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Sequências e P.A./P.G.</h2>
+                    <div id="u6-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u6-seq" class="lesson-card calc-card" title="Padrões, Lei de Formação e Termo Geral">
+                            <div class="lesson-icon"><i class="fas fa-list-ol"></i></div>
+                            <div class="lesson-name">Seq. Numéricas</div>
+                        </div>
+                        <div id="btn-1em-u6-pa-termo" class="lesson-card calc-card" title="Definição, Razão e Termo Geral da P.A.">
+                            <div class="lesson-icon"><i class="fas fa-plus"></i></div>
+                            <div class="lesson-name">Termo Geral P.A.</div>
+                        </div>
+                        <div id="btn-1em-u6-pa-soma" class="lesson-card calc-card" title="Soma dos n Primeiros Termos de uma P.A.">
+                            <div class="lesson-icon"><i class="fas fa-sigma"></i></div>
+                            <div class="lesson-name">Soma da P.A.</div>
+                        </div>
+                        <div id="btn-1em-u6-pg-termo" class="lesson-card calc-card" title="Definição, Razão e Termo Geral da P.G.">
+                            <div class="lesson-icon"><i class="fas fa-times"></i></div>
+                            <div class="lesson-name">Termo Geral P.G.</div>
+                        </div>
+                        <div id="btn-1em-u6-pg-soma-fin" class="lesson-card calc-card" title="Soma dos Termos de uma P.G. Finita">
+                            <div class="lesson-icon"><i class="fas fa-bars"></i></div>
+                            <div class="lesson-name">Soma P.G. Finita</div>
+                        </div>
+                        <div id="btn-1em-u6-pg-soma-inf" class="lesson-card calc-card" title="Soma dos Termos de uma P.G. Infinita (Convergente)">
+                            <div class="lesson-icon"><i class="fas fa-infinity"></i></div>
+                            <div class="lesson-name">Soma P.G. Infinita</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: MATEMÁTICA FINANCEIRA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Matemática Financeira</h2>
+                    <div id="u7-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u7-rev" class="lesson-card calc-card" title="Porcentagem e Aumentos/Descontos Sucessivos">
+                            <div class="lesson-icon"><i class="fas fa-percent"></i></div>
+                            <div class="lesson-name">Rev. Porcentagem</div>
+                        </div>
+                        <div id="btn-1em-u7-juros-simples" class="lesson-card calc-card" title="Cálculo de Juros Simples">
+                            <div class="lesson-icon"><i class="fas fa-coins"></i></div>
+                            <div class="lesson-name">Juros Simples</div>
+                        </div>
+                        <div id="btn-1em-u7-juros-comp" class="lesson-card calc-card" title="Fórmula do Montante (Função Exponencial)">
+                            <div class="lesson-icon"><i class="fas fa-sack-dollar"></i></div>
+                            <div class="lesson-name">Juros Compostos</div>
+                        </div>
+                        <div id="btn-1em-u7-ed-fin" class="lesson-card calc-card" title="Inflação, Poder de Compra e Investimentos">
+                            <div class="lesson-icon"><i class="fas fa-piggy-bank"></i></div>
+                            <div class="lesson-name">Educ. Financeira</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: TRIGONOMETRIA NO TRIÂNGULO E GEOMETRIA -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">8. Trig. e Geometria</h2>
+                    <div id="u8-1em-container" class="horizontal-scroll-container">
+                        <div id="btn-1em-u8-trig-ret" class="lesson-card calc-card" title="Seno, Cosseno e Tangente no Triângulo Retângulo">
+                            <div class="lesson-icon"><i class="fas fa-ruler-triangle"></i></div>
+                            <div class="lesson-name">Trig. Triang. Ret.</div>
+                        </div>
+                        <div id="btn-1em-u8-ang-notaveis" class="lesson-card calc-card" title="Ângulos Notáveis (30°, 45°, 60°)">
+                            <div class="lesson-icon"><i class="fas fa-drafting-compass"></i></div>
+                            <div class="lesson-name">Âng. Notáveis</div>
+                        </div>
+                        <div id="btn-1em-u8-lei-sen" class="lesson-card calc-card" title="Lei dos Senos em Triângulos Quaisquer">
+                            <div class="lesson-icon"><i class="fas fa-caret-up"></i></div>
+                            <div class="lesson-name">Lei dos Senos</div>
+                        </div>
+                        <div id="btn-1em-u8-lei-cos" class="lesson-card calc-card" title="Lei dos Cossenos em Triângulos Quaisquer">
+                            <div class="lesson-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div class="lesson-name">Lei dos Cossenos</div>
+                        </div>
+                        <div id="btn-1em-u8-area-irreg" class="lesson-card calc-card" title="Cálculo de Áreas de Figuras Planas Irregulares">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Áreas Irregulares</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- FIM CONTEÚDO 1º EM -->
+
+            <!-- ========================================== -->
+            <!-- CONTEÚDO 2º EM                             -->
+            <!-- ========================================== -->
+            <div id="content-2em" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: TRIGONOMETRIA NA CIRCUNFERÊNCIA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Trig. na Circunferência</h2>
+                    <div id="u1-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u1-arcos" class="lesson-card calc-card" title="Graus, Radianos e Comprimento de Arco">
+                            <div class="lesson-icon"><i class="fas fa-circle-notch"></i></div>
+                            <div class="lesson-name">Arcos e Ângulos</div>
+                        </div>
+                        <div id="btn-2em-u1-ciclo" class="lesson-card calc-card" title="Eixos, Quadrantes e Arcos Côngruos">
+                            <div class="lesson-icon"><i class="fas fa-crosshairs"></i></div>
+                            <div class="lesson-name">Ciclo Trigonométrico</div>
+                        </div>
+                        <div id="btn-2em-u1-razoes" class="lesson-card calc-card" title="Seno, Cosseno e Tangente no Ciclo">
+                            <div class="lesson-icon"><i class="fas fa-ruler-triangle"></i></div>
+                            <div class="lesson-name">Razões no Ciclo</div>
+                        </div>
+                        <div id="btn-2em-u1-rel-fund" class="lesson-card calc-card" title="Relação Fundamental (sen²x + cos²x = 1)">
+                            <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+                            <div class="lesson-name">Rel. Fundamental</div>
+                        </div>
+			    <div id="btn-2em-u1-reducao" class="lesson-card calc-card" title="Redução de Arcos ao 1º Quadrante">
+    			    <div class="lesson-icon"><i class="fas fa-compass"></i></div>
+    			    <div class="lesson-name">Redução 1º Quad.</div>
+			</div>
+			    <div id="btn-2em-u1-identidades" class="lesson-card calc-card" title="Demonstração de Identidades Trigonométricas">
+    			    <div class="lesson-icon"><i class="fas fa-equals"></i></div>
+    			    <div class="lesson-name">Identidades Trig.</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: FUNÇÕES TRIGONOMÉTRICAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Funções Trigonométricas</h2>
+                    <div id="u2-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u2-seno" class="lesson-card calc-card" title="Função Seno: Senóide, Domínio e Período">
+                            <div class="lesson-icon"><i class="fas fa-wave-square"></i></div>
+                            <div class="lesson-name">Função Seno</div>
+                        </div>
+                        <div id="btn-2em-u2-cos" class="lesson-card calc-card" title="Função Cosseno: Cossenóide, Domínio e Período">
+                            <div class="lesson-icon"><i class="fas fa-water"></i></div>
+                            <div class="lesson-name">Função Cosseno</div>
+                        </div>
+                        <div id="btn-2em-u2-tan" class="lesson-card calc-card" title="Função Tangente e Assíntotas">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Função Tangente</div>
+                        </div>
+                        <div id="btn-2em-u2-transf" class="lesson-card calc-card" title="Transformações de Gráficos (Amplitude e Período)">
+                            <div class="lesson-icon"><i class="fas fa-compress-alt"></i></div>
+                            <div class="lesson-name">Transf. Gráficos</div>
+                        </div>
+                        <div id="btn-2em-u2-sec" class="lesson-card calc-card" title="Secante, Cossecante e Cotangente">
+                            <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="lesson-name">Sec / Csc / Cot</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: TRANSF. E EQUAÇÕES TRIGONOMÉTRICAS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Equações Trigonométricas</h2>
+                    <div id="u3-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u3-adic" class="lesson-card calc-card" title="Seno, Cosseno e Tangente da Soma e Diferença">
+                            <div class="lesson-icon"><i class="fas fa-plus-minus"></i></div>
+                            <div class="lesson-name">Adição de Arcos</div>
+                        </div>
+                        <div id="btn-2em-u3-duplo" class="lesson-card calc-card" title="Arco Duplo e Arco Metade">
+                            <div class="lesson-icon"><i class="fas fa-adjust"></i></div>
+                            <div class="lesson-name">Arco Duplo/Metade</div>
+                        </div>
+                        <div id="btn-2em-u3-eq" class="lesson-card calc-card" title="Resolução de Equações Fundamentais">
+                            <div class="lesson-icon"><i class="fas fa-balance-scale"></i></div>
+                            <div class="lesson-name">Eq. Trigonométricas</div>
+                        </div>
+                        <div id="btn-2em-u3-ineq" class="lesson-card calc-card" title="Inequações Trigonométricas Simples">
+                            <div class="lesson-icon"><i class="fas fa-less-than-equal"></i></div>
+                            <div class="lesson-name">Inequações Trig.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: GEOMETRIA ESPACIAL E POLIEDROS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Geo. Posição e Poliedros</h2>
+                    <div id="u4-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u4-conceitos" class="lesson-card calc-card" title="Ponto, Reta e Plano">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Conceitos Iniciais</div>
+                        </div>
+                        <div id="btn-2em-u4-posicoes" class="lesson-card calc-card" title="Posições Relativas entre Retas e Planos">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Posições Relativas</div>
+                        </div>
+                        <div id="btn-2em-u4-poliedros" class="lesson-card calc-card" title="Faces, Vértices e Arestas">
+                            <div class="lesson-icon"><i class="fas fa-dice-d20"></i></div>
+                            <div class="lesson-name">Poliedros</div>
+                        </div>
+                        <div id="btn-2em-u4-euler" class="lesson-card calc-card" title="Relação de Euler (V - A + F = 2)">
+                            <div class="lesson-icon"><i class="fas fa-calculator"></i></div>
+                            <div class="lesson-name">Relação de Euler</div>
+                        </div>
+                        <div id="btn-2em-u4-platao" class="lesson-card calc-card" title="Poliedros de Platão e Regulares">
+                            <div class="lesson-icon"><i class="fas fa-gem"></i></div>
+                            <div class="lesson-name">Poliedros Platão</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: PRISMAS E PIRÂMIDES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Prismas e Pirâmides</h2>
+                    <div id="u5-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u5-prismas" class="lesson-card calc-card" title="Áreas, Volume e Princípio de Cavalieri">
+                            <div class="lesson-icon"><i class="fas fa-box"></i></div>
+                            <div class="lesson-name">Prismas</div>
+                        </div>
+                        <div id="btn-2em-u5-cubo" class="lesson-card calc-card" title="Paralelepípedo Retângulo e Cubo">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Cubo/Paralelepípedo</div>
+                        </div>
+                        <div id="btn-2em-u5-piramides" class="lesson-card calc-card" title="Áreas, Volume e Apótema">
+                            <div class="lesson-icon"><i class="fas fa-mountain"></i></div>
+                            <div class="lesson-name">Pirâmides</div>
+                        </div>
+                        <div id="btn-2em-u5-tronco" class="lesson-card calc-card" title="Tronco de Pirâmide (Área e Volume)">
+                            <div class="lesson-icon"><i class="fas fa-caret-up"></i></div>
+                            <div class="lesson-name">Tronco Pirâmide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: CORPOS REDONDOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Corpos Redondos</h2>
+                    <div id="u6-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u6-cilindros" class="lesson-card calc-card" title="Cilindro de Revolução e Equilátero">
+                            <div class="lesson-icon"><i class="fas fa-database"></i></div>
+                            <div class="lesson-name">Cilindros</div>
+                        </div>
+                        <div id="btn-2em-u6-cones" class="lesson-card calc-card" title="Áreas, Volume e Cone Equilátero">
+                            <div class="lesson-icon"><i class="fas fa-filter"></i></div>
+                            <div class="lesson-name">Cones</div>
+                        </div>
+                        <div id="btn-2em-u6-tronco-cone" class="lesson-card calc-card" title="Tronco de Cone">
+                            <div class="lesson-icon"><i class="fas fa-glass-martini"></i></div>
+                            <div class="lesson-name">Tronco de Cone</div>
+                        </div>
+                        <div id="btn-2em-u6-esfera" class="lesson-card calc-card" title="Área e Volume da Esfera">
+                            <div class="lesson-icon"><i class="fas fa-globe"></i></div>
+                            <div class="lesson-name">Esferas</div>
+                        </div>
+                        <div id="btn-2em-u6-partes" class="lesson-card calc-card" title="Fuso, Cunha, Calota e Segmento Esférico">
+                            <div class="lesson-icon"><i class="fas fa-pie-chart"></i></div>
+                            <div class="lesson-name">Partes da Esfera</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: MATRIZES E DETERMINANTES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Matrizes e Determinantes</h2>
+                    <div id="u7-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u7-matrizes" class="lesson-card calc-card" title="Definição, Tipos e Lei de Formação">
+                            <div class="lesson-icon"><i class="fas fa-th"></i></div>
+                            <div class="lesson-name">Matrizes (Def.)</div>
+                        </div>
+                        <div id="btn-2em-u7-op-mat" class="lesson-card calc-card" title="Adição, Subtração e Mult. por Escalar">
+                            <div class="lesson-icon"><i class="fas fa-plus-square"></i></div>
+                            <div class="lesson-name">Op. Matrizes</div>
+                        </div>
+                        <div id="btn-2em-u7-mult-mat" class="lesson-card calc-card" title="Multiplicação de Matrizes (Linha x Coluna)">
+                            <div class="lesson-icon"><i class="fas fa-times-circle"></i></div>
+                            <div class="lesson-name">Mult. Matrizes</div>
+                        </div>
+                        <div id="btn-2em-u7-inversa" class="lesson-card calc-card" title="Matriz Inversa">
+                            <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="lesson-name">Matriz Inversa</div>
+                        </div>
+                        <div id="btn-2em-u7-det-sar" class="lesson-card calc-card" title="Determinantes (Regra de Sarrus e Propriedades)">
+                            <div class="lesson-icon"><i class="fas fa-th-list"></i></div>
+                            <div class="lesson-name">Det. e Sarrus</div>
+                        </div>
+                        <div id="btn-2em-u7-laplace" class="lesson-card calc-card" title="Teorema de Laplace e Regra de Chió">
+                            <div class="lesson-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="lesson-name">Laplace e Chió</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: SISTEMAS LINEARES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Sistemas Lineares</h2>
+                    <div id="u8-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u8-intro" class="lesson-card calc-card" title="Equações e Representação Matricial">
+                            <div class="lesson-icon"><i class="fas fa-bars"></i></div>
+                            <div class="lesson-name">Sist. Lineares</div>
+                        </div>
+                        <div id="btn-2em-u8-gauss" class="lesson-card calc-card" title="Escalonamento (Método de Gauss)">
+                            <div class="lesson-icon"><i class="fas fa-stairs"></i></div>
+                            <div class="lesson-name">Escalonamento</div>
+                        </div>
+                        <div id="btn-2em-u8-cramer" class="lesson-card calc-card" title="Regra de Cramer">
+                            <div class="lesson-icon"><i class="fas fa-border-all"></i></div>
+                            <div class="lesson-name">Regra Cramer</div>
+                        </div>
+                        <div id="btn-2em-u8-discussao" class="lesson-card calc-card" title="Discussão: SPD, SPI e SI">
+                            <div class="lesson-icon"><i class="fas fa-search"></i></div>
+                            <div class="lesson-name">Discussão Sist.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: COMBINATÓRIA E PROBABILIDADE -->
+                <div class="sidebar-category" style="border-bottom: none;">
+                    <h2 class="sidebar-title">9. Combinatória e Probabilidade</h2>
+                    <div id="u9-2em-container" class="horizontal-scroll-container">
+                        <div id="btn-2em-u9-pfc" class="lesson-card calc-card" title="Princípio Fundamental da Contagem e Fatorial">
+                            <div class="lesson-icon"><i class="fas fa-network-wired"></i></div>
+                            <div class="lesson-name">PFC e Fatorial</div>
+                        </div>
+                        <div id="btn-2em-u9-perm" class="lesson-card calc-card" title="Permutação Simples e com Repetição">
+                            <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="lesson-name">Permutações</div>
+                        </div>
+                        <div id="btn-2em-u9-arr" class="lesson-card calc-card" title="Arranjo Simples e Combinação Simples">
+                            <div class="lesson-icon"><i class="fas fa-users"></i></div>
+                            <div class="lesson-name">Arranjo/Combinação</div>
+                        </div>
+                        <div id="btn-2em-u9-prob-cond" class="lesson-card calc-card" title="Probabilidade Condicional e Eventos Independentes">
+                            <div class="lesson-icon"><i class="fas fa-dice"></i></div>
+                            <div class="lesson-name">Prob. Condicional</div>
+                        </div>
+                        <div id="btn-2em-u9-prob-av" class="lesson-card calc-card" title="Regra do Produto, União e Binomial">
+                            <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="lesson-name">Prob. Avançada</div>
+                        </div>
+			    <div id="btn-2em-u9-binomio" class="lesson-card calc-card" title="Triângulo de Pascal e Binômio de Newton">
+    			    <div class="lesson-icon"><i class="fas fa-superscript"></i></div>
+    			    <div class="lesson-name">Binômio de Newton</div>
+			</div>
+			    <div id="btn-2em-u9-prob-uniao" class="lesson-card calc-card" title="Probabilidade Simples e União de Eventos P(A ∪ B)">
+    			    <div class="lesson-icon"><i class="fas fa-dice"></i></div>
+    			    <div class="lesson-name">Prob. e União</div>
+			</div>
+			   <div id="btn-2em-u9-prob-binomial" class="lesson-card calc-card" title="Distribuição Binomial de Probabilidade">
+    			    <div class="lesson-icon"><i class="fas fa-chart-pie"></i></div>
+    			    <div class="lesson-name">Prob. Binomial</div>
+			</div>
+                    </div>
+                </div>
+
+            </div> <!-- FIM CONTEÚDO 2º EM -->
+
+            <!-- ========================================== -->
+            <!-- CONTEÚDO 3º EM                             -->
+            <!-- ========================================== -->
+            <div id="content-3em" class="year-content" style="display: none;">
+                
+                <!-- UNIDADE 1: FUNÇÕES E GRÁFICOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">1. Funções e Gráficos</h2>
+                    <div id="u1-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u1-rev-afim-quad" class="lesson-card calc-card" title="Revisão: Afim, Linear e Quadrática">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Afim e Quadrática</div>
+                        </div>
+                        <div id="btn-3em-u1-exponencial" class="lesson-card calc-card" title="Função Exponencial">
+                            <div class="lesson-icon"><i class="fas fa-rocket"></i></div>
+                            <div class="lesson-name">Exponencial</div>
+                        </div>
+                        <div id="btn-3em-u1-logaritmica" class="lesson-card calc-card" title="Função Logarítmica">
+                            <div class="lesson-icon"><i class="fas fa-chart-area"></i></div>
+                            <div class="lesson-name">Logarítmica</div>
+                        </div>
+                        <div id="btn-3em-u1-trigonometricas" class="lesson-card calc-card" title="Funções Trigonométricas (Seno, Cosseno e Tangente)">
+                            <div class="lesson-icon"><i class="fas fa-wave-square"></i></div>
+                            <div class="lesson-name">Trigonométricas</div>
+                        </div>
+                        <div id="btn-3em-u1-variacao" class="lesson-card calc-card" title="Análise de Variação e Interpretação Gráfica">
+                            <div class="lesson-icon"><i class="fas fa-search-chart"></i></div>
+                            <div class="lesson-name">Interpretação Gráf.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 2: GEOMETRIA PLANA (REVISÃO APLICADA) -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">2. Geometria Plana (Revisão)</h2>
+                    <div id="u2-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u2-perimetros" class="lesson-card calc-card" title="Problemas com Perímetros e Áreas">
+                            <div class="lesson-icon"><i class="fas fa-draw-polygon"></i></div>
+                            <div class="lesson-name">Perímetros/Áreas</div>
+                        </div>
+                        <div id="btn-3em-u2-quad-ret-tri" class="lesson-card calc-card" title="Quadrado, Retângulo e Triângulo">
+                            <div class="lesson-icon"><i class="fas fa-ruler-triangle"></i></div>
+                            <div class="lesson-name">Quad/Ret/Triâng</div>
+                        </div>
+                        <div id="btn-3em-u2-trap-para" class="lesson-card calc-card" title="Trapézio e Paralelogramo">
+                            <div class="lesson-icon"><i class="fas fa-vector-square"></i></div>
+                            <div class="lesson-name">Trapézio/Paralel.</div>
+                        </div>
+                        <div id="btn-3em-u2-circulo" class="lesson-card calc-card" title="Área do Círculo">
+                            <div class="lesson-icon"><i class="far fa-circle"></i></div>
+                            <div class="lesson-name">Círculo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 3: GEOMETRIA ANALÍTICA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">3. Geometria Analítica</h2>
+                    <div id="u3-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u3-ponto" class="lesson-card calc-card" title="Ponto Médio e Alinhamento de Pontos">
+                            <div class="lesson-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="lesson-name">Ponto e Alinhamento</div>
+                        </div>
+                        <div id="btn-3em-u3-reta-2pontos" class="lesson-card calc-card" title="Equação da Reta a partir de 2 Pontos">
+                            <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+                            <div class="lesson-name">Reta (2 Pontos)</div>
+                        </div>
+                        <div id="btn-3em-u3-reta-inclinacao" class="lesson-card calc-card" title="Equação da Reta a partir de Ponto e Inclinação">
+                            <div class="lesson-icon"><i class="fas fa-location-arrow"></i></div>
+                            <div class="lesson-name">Reta (Inclinação)</div>
+                        </div>
+			    <div id="btn-3em-u3-dist-pontos" class="lesson-card calc-card" title="Distância entre Dois Pontos e Baricentro">
+    			    <div class="lesson-icon"><i class="fas fa-ruler"></i></div>
+    			    <div class="lesson-name">Distância 2 Pontos</div>
+			</div>
+			    <div id="btn-3em-u3-pos-retas" class="lesson-card calc-card" title="Retas Paralelas, Concorrentes e Perpendiculares">
+   			           <div class="lesson-icon"><i class="fas fa-grip-lines"></i></div>
+    			    <div class="lesson-name">Posição de Retas</div>
+			</div>
+			    <div id="btn-3em-u3-dist-ponto-reta" class="lesson-card calc-card" title="Distância de Ponto a Reta e Área do Triângulo">
+    			    <div class="lesson-icon"><i class="fas fa-ruler-combined"></i></div>
+    			    <div class="lesson-name">Dist. Ponto-Reta</div>
+			</div>
+			    <div id="btn-3em-u3-circunf-eq" class="lesson-card calc-card" title="Equação Reduzida e Geral da Circunferência">
+    			    <div class="lesson-icon"><i class="fas fa-circle-dot"></i></div>
+    			    <div class="lesson-name">Eq. Circunferência</div>
+			</div>
+			    <div id="btn-3em-u3-circunf-pos" class="lesson-card calc-card" title="Posições Relativas entre Ponto, Reta e Circunferência">
+   			          <div class="lesson-icon"><i class="fas fa-bullseye"></i></div>
+    			    <div class="lesson-name">Pos. na Circunf.</div>
+			</div>
+			    <div id="btn-3em-u3-conicas" class="lesson-card calc-card" title="Elipse, Hipérbole e Parábola">
+    			    <div class="lesson-icon"><i class="fas fa-infinity"></i></div>
+    			    <div class="lesson-name">Cônicas</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 4: GEOMETRIA ESPACIAL DE POSIÇÃO -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">4. Geo. Espacial de Posição</h2>
+                    <div id="u4-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u4-pos-retas" class="lesson-card calc-card" title="Posição Relativa entre Duas Retas">
+                            <div class="lesson-icon"><i class="fas fa-stream"></i></div>
+                            <div class="lesson-name">Retas no Espaço</div>
+                        </div>
+                        <div id="btn-3em-u4-pos-reta-plano" class="lesson-card calc-card" title="Posição Relativa entre Reta e Plano">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Reta e Plano</div>
+                        </div>
+                        <div id="btn-3em-u4-pos-planos" class="lesson-card calc-card" title="Posição Relativa entre Dois Planos">
+                            <div class="lesson-icon"><i class="fas fa-copy"></i></div>
+                            <div class="lesson-name">Planos no Espaço</div>
+                        </div>
+                        <div id="btn-3em-u4-projecoes" class="lesson-card calc-card" title="Projeções Ortogonais e Distâncias">
+                            <div class="lesson-icon"><i class="fas fa-ruler-combined"></i></div>
+                            <div class="lesson-name">Projeções/Distâncias</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 5: POLIEDROS, PRISMAS E PIRÂMIDES -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">5. Prismas e Pirâmides</h2>
+                    <div id="u5-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u5-areas" class="lesson-card calc-card" title="Relações Métricas e Áreas (Base, Lateral, Total)">
+                            <div class="lesson-icon"><i class="fas fa-vector-square"></i></div>
+                            <div class="lesson-name">Cálculo de Áreas</div>
+                        </div>
+                        <div id="btn-3em-u5-vol-prismas" class="lesson-card calc-card" title="Volume de Prismas, Paralelepípedo e Cubo">
+                            <div class="lesson-icon"><i class="fas fa-cube"></i></div>
+                            <div class="lesson-name">Volume Prismas</div>
+                        </div>
+                        <div id="btn-3em-u5-vol-piramides" class="lesson-card calc-card" title="Volume de Pirâmides e Tetraedro">
+                            <div class="lesson-icon"><i class="fas fa-mountain"></i></div>
+                            <div class="lesson-name">Volume Pirâmides</div>
+                        </div>
+                        <div id="btn-3em-u5-tronco" class="lesson-card calc-card" title="Área e Volume do Tronco de Pirâmide">
+                            <div class="lesson-icon"><i class="fas fa-caret-up"></i></div>
+                            <div class="lesson-name">Tronco de Pirâmide</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 6: CORPOS REDONDOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">6. Corpos Redondos</h2>
+                    <div id="u6-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u6-cilindros" class="lesson-card calc-card" title="Áreas e Volume dos Cilindros">
+                            <div class="lesson-icon"><i class="fas fa-database"></i></div>
+                            <div class="lesson-name">Cilindros</div>
+                        </div>
+                        <div id="btn-3em-u6-cones" class="lesson-card calc-card" title="Área da Superfície e Volume do Cone">
+                            <div class="lesson-icon"><i class="fas fa-filter"></i></div>
+                            <div class="lesson-name">Cones</div>
+                        </div>
+                        <div id="btn-3em-u6-esferas" class="lesson-card calc-card" title="Área Total e Volume da Esfera">
+                            <div class="lesson-icon"><i class="fas fa-globe"></i></div>
+                            <div class="lesson-name">Esferas</div>
+                        </div>
+                        <div id="btn-3em-u6-tronco-cone" class="lesson-card calc-card" title="Área Total e Volume do Tronco de Cone">
+                            <div class="lesson-icon"><i class="fas fa-glass-martini"></i></div>
+                            <div class="lesson-name">Tronco de Cone</div>
+                        </div>
+			    <div id="btn-3em-u6-insc-circ" class="lesson-card calc-card" title="Inscrição e Circunscrição de Sólidos Geométricos">
+    			    <div class="lesson-icon"><i class="fas fa-cubes"></i></div>
+    			    <div class="lesson-name">Sólidos Inscritos</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 7: MATEMÁTICA FINANCEIRA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">7. Matemática Financeira</h2>
+                    <div id="u7-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u7-conceitos" class="lesson-card calc-card" title="Capital, Tempo, Taxa e Montante">
+                            <div class="lesson-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="lesson-name">Conceitos Básicos</div>
+                        </div>
+                        <div id="btn-3em-u7-juros-simples" class="lesson-card calc-card" title="Simulação e Cálculos de Juros Simples">
+                            <div class="lesson-icon"><i class="fas fa-coins"></i></div>
+                            <div class="lesson-name">Juros Simples</div>
+                        </div>
+                        <div id="btn-3em-u7-juros-comp" class="lesson-card calc-card" title="Simulação e Cálculos de Juros Compostos">
+                            <div class="lesson-icon"><i class="fas fa-chart-line"></i></div>
+                            <div class="lesson-name">Juros Compostos</div>
+                        </div>
+                        <div id="btn-3em-u7-amortizacao" class="lesson-card calc-card" title="Sistemas de Amortização">
+                            <div class="lesson-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                            <div class="lesson-name">Sist. Amortização</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 8: ESTATÍSTICA -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">8. Estatística</h2>
+                    <div id="u8-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u8-pop-amostra" class="lesson-card calc-card" title="População, Amostra e Frequências">
+                            <div class="lesson-icon"><i class="fas fa-users"></i></div>
+                            <div class="lesson-name">Pop./Amostra</div>
+                        </div>
+                        <div id="btn-3em-u8-dist-graf" class="lesson-card calc-card" title="Distribuição em Tabelas e Gráficos">
+                            <div class="lesson-icon"><i class="fas fa-chart-bar"></i></div>
+                            <div class="lesson-name">Tabelas e Gráficos</div>
+                        </div>
+                        <div id="btn-3em-u8-tend-central" class="lesson-card calc-card" title="Medidas de Tendência Central (Média, Moda, Mediana)">
+                            <div class="lesson-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="lesson-name">Tendência Central</div>
+                        </div>
+			    <div id="btn-3em-u8-dispersao" class="lesson-card calc-card" title="Desvio Médio, Variância e Desvio Padrão">
+    			    <div class="lesson-icon"><i class="fas fa-chart-bar"></i></div>
+    			    <div class="lesson-name">Medidas Dispersão</div>
+			</div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 9: ANÁLISE COMBINATÓRIA E COMPLEXOS -->
+                <div class="sidebar-category">
+                    <h2 class="sidebar-title">9. Combinatória e Complexos</h2>
+                    <div id="u9-3em-container" class="horizontal-scroll-container">
+                        <div id="btn-3em-u9-fatorial" class="lesson-card calc-card" title="Cálculo de Fatorial">
+                            <div class="lesson-icon"><i class="fas fa-exclamation"></i></div>
+                            <div class="lesson-name">Fatorial</div>
+                        </div>
+                        <div id="btn-3em-u9-arranjo-comb" class="lesson-card calc-card" title="Arranjo Simples e Combinação Simples">
+                            <div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="lesson-name">Arranjo/Combinação</div>
+                        </div>
+                        <div id="btn-3em-u9-permutacao" class="lesson-card calc-card" title="Permutação com e sem Repetição">
+                            <div class="lesson-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <div class="lesson-name">Permutações</div>
+                        </div>
+                        <div id="btn-3em-u9-complexos-alg" class="lesson-card calc-card" title="Números Complexos: Forma Algébrica e Potências de i">
+                            <div class="lesson-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="lesson-name">Complexos (Alg.)</div>
+                        </div>
+                        <div id="btn-3em-u9-complexos-trig" class="lesson-card calc-card" title="Plano de Argand-Gauss, Módulo e Forma Trigonométrica">
+                            <div class="lesson-icon"><i class="fas fa-compass-drafting"></i></div>
+                            <div class="lesson-name">Complexos (Trig.)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UNIDADE 10: POLINÔMIOS E EQUAÇÕES POLINOMIAIS -->
+                <div class="sidebar-category" style="border-bottom: none; padding-bottom: 40px;">
+   			 <h2 class="sidebar-title">10. Polinômios</h2>
+    			<div id="u10-3em-container" class="horizontal-scroll-container">
+        			<div id="btn-3em-u10-polinomios-op" class="lesson-card calc-card" title="Grau, Valor Numérico, Identidade e Operações">
+            			<div class="lesson-icon"><i class="fas fa-layer-group"></i></div>
+            			<div class="lesson-name">Polinômios (Op.)</div>
+        		    </div>
+        			<div id="btn-3em-u10-polinomios-div" class="lesson-card calc-card" title="Divisão, Teorema do Resto e Dispositivo de Briot-Ruffini">
+          			  <div class="lesson-icon"><i class="fas fa-divide"></i></div>
+            			<div class="lesson-name">Briot-Ruffini</div>
+        		    </div>
+        			<div id="btn-3em-u10-polinomios-eq" class="lesson-card calc-card" title="Raízes Racionais, Multiplicidade e Relações de Girard">
+           			 <div class="lesson-icon"><i class="fas fa-square-root-variable"></i></div>
+            			<div class="lesson-name">Eq. Polinomiais</div>
+        		     </div>
+    		   </div>
+		</div>
+            </div> <!-- FIM CONTEÚDO 3º EM -->
+
+        </aside>
+
+        <!-- ÁREA DE TRABALHO (Quadro com Rolagem para Folhas e Zoom) -->
+        <div id="workspace-viewport">
+            <div id="workspace-zoom-wrapper">
+                <div id="workspace" class="bg-white">
+                    <canvas id="board"></canvas>
+                    <div id="overlays"></div>
+                    <!-- Etiqueta de Medidas Dinâmicas -->
+                    <div id="measure-tooltip"></div>
+                    <!-- NOVO: Cursor Dinâmico da Borracha -->
+                    <div id="eraser-cursor"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL: SALVAR AULA -->
+    <div id="modal-save-lesson" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Salvar Passo a Passo</h3>
+            <div class="input-group">
+                <label>Nome da Aula:</label>
+                <input type="text" id="input-lesson-name" placeholder="Ex: Equação do 2º Grau">
+            </div>
+            <div class="input-group">
+                <label>Pasta (Opcional):</label>
+                <input type="text" id="input-folder-name" placeholder="Ex: Álgebra">
+            </div>
+            <div class="modal-actions">
+                <button id="btn-close-modal" class="btn-outline">Cancelar</button>
+                <button id="btn-confirm-save" class="btn-primary">Salvar Aula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODO APRESENTAÇÃO TELA CHEIA -->
+    <div id="presentation-mode" style="display: none;">
+        <button id="btn-close-presentation" title="Fechar (Esc)"><i class="fas fa-times"></i></button>
+        <button id="btn-prev-scene" class="nav-arrow left" style="display: none;"><i class="fas fa-chevron-left"></i></button>
+        <img id="presentation-image" src="" alt="Slide da Aula">
+        <button id="btn-next-scene" class="nav-arrow right"><i class="fas fa-chevron-right"></i></button>
+        <div id="presentation-counter">Cena 1 / 5</div>
+    </div>
+
+    <!-- Motor Central -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- Módulos Matemáticos por Ano Letivo -->
+    <script src="6ano.js"></script>
+    <script src="7ano.js"></script>
+    <script src="8ano.js"></script>
+    <script src="9ano.js"></script>
+    <script src="1em.js"></script>
+    <script src="2em.js"></script>
+    <script src="3em.js"></script>
+</body>
+</html>
