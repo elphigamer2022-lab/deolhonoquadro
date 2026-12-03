@@ -17463,3 +17463,20 @@ function handleCalcKeydown(e) {
         startObserver();
     }
 })();
+
+// =========================================
+// RASTREAMENTO AUTOMÁTICO DE CLIQUE (GA4)
+// =========================================
+document.addEventListener('click', function(event) {
+    const button = event.target.closest('button, .lesson-card');
+    
+    if (!button) return;
+    
+    const buttonId = button.id || 'botao_sem_id';
+    
+    gtag('event', 'clique_ferramenta', {
+        'event_category': 'Interacao UI',
+        'event_label': buttonId
+    });
+});
+
