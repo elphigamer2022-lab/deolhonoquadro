@@ -1,3 +1,4 @@
+/*! © 2026 De Olho no Quadro — Samuel da Silva Correia. Todos os direitos reservados. Software proprietário protegido pelas Leis nº 9.610/98 e nº 9.609/98. Proibida a cópia, redistribuição, engenharia reversa ou criação de obras derivadas sem autorização expressa. Contato: deolhonoquadro@gmail.com */
 // =========================================
 // MÓDULO MATEMÁTICO: 7º ANO
 // =========================================

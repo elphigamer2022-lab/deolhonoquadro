@@ -1,3 +1,4 @@
+/*! © 2026 De Olho no Quadro — Samuel da Silva Correia. Todos os direitos reservados. Software proprietário protegido pelas Leis nº 9.610/98 e nº 9.609/98. Proibida a cópia, redistribuição, engenharia reversa ou criação de obras derivadas sem autorização expressa. Contato: deolhonoquadro@gmail.com */
 /* =========================================
    CSS3: VARIÁVEIS E RESET
 ========================================= */
@@ -642,3 +643,10 @@ canvas { position: relative; z-index: 200; display: block; width: 100%; height: 
 
 
 
+
+/* =========================================
+   RODAPÉ LEGAL DISCRETO (fixo, fora do fluxo — não desloca o layout)
+========================================= */
+.legal-footer { position: fixed; right: 10px; bottom: 6px; z-index: 5500; font-size: 10px; line-height: 1.4; color: #6B7280; background: rgba(255, 255, 255, 0.75); padding: 2px 8px; border-radius: 6px; pointer-events: auto; white-space: nowrap; max-width: calc(100vw - 20px); overflow: hidden; text-overflow: ellipsis; }
+.legal-footer a { color: var(--primary); text-decoration: none; }
+.legal-footer a:hover { text-decoration: underline; }
