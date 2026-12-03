@@ -1,3 +1,4 @@
+/*! © 2026 De Olho no Quadro — Samuel da Silva Correia. Todos os direitos reservados. Software proprietário protegido pelas Leis nº 9.610/98 e nº 9.609/98. Proibida a cópia, redistribuição, engenharia reversa ou criação de obras derivadas sem autorização expressa. Contato: deolhonoquadro@gmail.com */
 // -------------------------------------------------------------------------
 // FERRAMENTA: REVISÃO DE FUNÇÕES AFIM E QUADRÁTICA (3º EM - U1)
 // Operador: 'rev-afim-quad-3em' | Botão: 'btn-3em-u1-rev-afim-quad'

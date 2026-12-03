@@ -1,0 +1,9 @@
+# © 2026 De Olho no Quadro — Samuel da Silva Correia. Todos os direitos reservados.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
